@@ -310,3 +310,28 @@ def plot_identity_heatmaps(prot_M, dna_M, out_path):
     fig.suptitle("Türler arası global hizalama özdeşliği (Needleman–Wunsch)", fontsize=12)
     fig.savefig(out_path, dpi=160, bbox_inches="tight")
     plt.close(fig)
+
+
+def plot_divergence_ladder(df, out_path):
+    """B7: İnsan SOX2 ile özdeşlik (%) — ortak atadan ayrışma süresine (milyon yıl) karşı."""
+    fig, ax = plt.subplots(figsize=(9.5, 5))
+    series = [("hmg_box_identity", "HMG-box (protein)", "#c9a227", "s"),
+              ("protein_identity", "Protein (tüm dizi)", "#2a6fdb", "o"),
+              ("outside_hmg_identity", "HMG-box dışı (protein)", "#7b4fd6", "^"),
+              ("dna_identity", "DNA (CDS)", "#d1495b", "D")]
+    x = df["divergence_mya"].to_numpy()
+    for col, label, color, marker in series:
+        ax.plot(x, df[col], marker=marker, ms=7, lw=2, color=color, label=label)
+    for xi, name, y in zip(x, df["species"], df["dna_identity"]):
+        ax.annotate(name, (xi, y), textcoords="offset points", xytext=(0, -18),
+                    ha="center", fontsize=9, color="#333")
+    ax.set_xlim(0, 470)
+    ax.set_ylim(75, 102)
+    ax.set_xlabel("İnsan ile ortak atadan ayrışma (milyon yıl önce, TimeTree)")
+    ax.set_ylabel("İnsan SOX2 ile özdeşlik (%)")
+    ax.set_title("Evrimsel mesafe arttıkça özdeşlik düşüyor — HMG-box korunuyor")
+    ax.grid(alpha=.3)
+    ax.legend(loc="lower left", fontsize=9, framealpha=.9)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=160)
+    plt.close(fig)

@@ -1,0 +1,5 @@
+﻿species,divergence_mya,protein_len,cds_len,protein_identity,dna_identity,hmg_box_identity,outside_hmg_identity
+Fare,87,319,960,96.24,94.06,100.0,96.0
+Tavuk,319,315,948,93.38,85.34,98.6,91.9
+Kurbağa,352,311,936,88.36,80.21,98.6,85.9
+Zebra balığı,429,315,948,86.79,81.39,97.1,84.3

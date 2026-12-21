@@ -87,21 +87,38 @@ Yorum:
 
 B6. Kendi NW/SW (Gotoh, NumPy) uygulamamızın Biopython ile doğrulanması
              pair    type   mode   matrix      gap  score_ours  score_biopython  identity_ours  identity_biopython  gap_open_ours  gap_open_biopython  ms_ours
-    İnsan vs Fare protein global BLOSUM62 -10/-0.5      1622.5           1622.5          96.24               96.24              1                   1      7.3
-    İnsan vs Fare     dna global    +5/−4 -10/-0.5      4298.5           4298.5          94.06               94.06              1                   1     28.3
-İnsan vs Zebra b. protein  local BLOSUM62 -10/-0.5      1474.0           1474.0          86.79               86.79              2                   2      7.9
-İnsan vs Zebra b.     dna global    +5/−4 -10/-0.5      3171.5           3171.5          81.39               81.39             11                  11     26.7
-      SOX2 vs SRY protein  local BLOSUM62 -10/-0.5       348.0            348.0          45.61               45.61              6                   6      5.7
-      SOX2 vs SRY protein global BLOSUM62 -10/-0.5       268.0            268.0          25.60               25.60             11                  11      5.1
-      SOX2 vs SRY protein  local   PAM250 -10/-0.5       372.5            372.5          43.02               43.02              6                   6      7.2
-      SOX2 vs SRY protein global   PAM250 -10/-0.5       297.5            297.5          23.81               23.81             10                  10      5.4
-İnsan vs Zebra b. protein global BLOSUM62    -1/-1      1503.0           1503.0          87.50               86.96              7                  10      6.5
-İnsan vs Zebra b. protein global BLOSUM62    -4/-4      1487.0           1487.0          87.42               87.42              4                   4      6.8
-İnsan vs Zebra b. protein global BLOSUM62  -10/-10      1463.0           1463.0          87.42               87.42              4                   4      6.2
-İnsan vs Zebra b. protein global BLOSUM62    -5/-2      1484.0           1484.0          87.11               87.11              3                   3      6.0
-İnsan vs Zebra b. protein global BLOSUM62 -10/-0.5      1474.0           1474.0          86.79               86.79              2                   2      5.9
-İnsan vs Zebra b. protein global BLOSUM62   -11/-1      1471.0           1471.0          86.79               86.79              2                   2      6.1
+    İnsan vs Fare protein global BLOSUM62 -10/-0.5      1622.5           1622.5          96.24               96.24              1                   1      7.4
+    İnsan vs Fare     dna global    +5/−4 -10/-0.5      4298.5           4298.5          94.06               94.06              1                   1     35.4
+İnsan vs Zebra b. protein  local BLOSUM62 -10/-0.5      1474.0           1474.0          86.79               86.79              2                   2      9.8
+İnsan vs Zebra b.     dna global    +5/−4 -10/-0.5      3171.5           3171.5          81.39               81.39             11                  11     33.6
+      SOX2 vs SRY protein  local BLOSUM62 -10/-0.5       348.0            348.0          45.61               45.61              6                   6     10.5
+      SOX2 vs SRY protein global BLOSUM62 -10/-0.5       268.0            268.0          25.60               25.60             11                  11      6.2
+      SOX2 vs SRY protein  local   PAM250 -10/-0.5       372.5            372.5          43.02               43.02              6                   6      7.9
+      SOX2 vs SRY protein global   PAM250 -10/-0.5       297.5            297.5          23.81               23.81             10                  10      7.0
+İnsan vs Zebra b. protein global BLOSUM62    -1/-1      1503.0           1503.0          87.50               86.96              7                  10      8.5
+İnsan vs Zebra b. protein global BLOSUM62    -4/-4      1487.0           1487.0          87.42               87.42              4                   4      7.7
+İnsan vs Zebra b. protein global BLOSUM62  -10/-10      1463.0           1463.0          87.42               87.42              4                   4      8.1
+İnsan vs Zebra b. protein global BLOSUM62    -5/-2      1484.0           1484.0          87.11               87.11              3                   3      7.6
+İnsan vs Zebra b. protein global BLOSUM62 -10/-0.5      1474.0           1474.0          86.79               86.79              2                   2      8.4
+İnsan vs Zebra b. protein global BLOSUM62   -11/-1      1471.0           1471.0          86.79               86.79              2                   2      8.9
 
     14/14 durumda optimal skor Biopython ile BİREBİR aynı.
     Skor aynı olup özdeşlik/boşluk sayısı farklıysa: aynı skorlu birden fazla optimal hizalama
     vardır (co-optimal); iki program eşitlikleri farklı sırayla çözer (tie-breaking).
+
+B7. Evrimsel mesafe merdiveni (İnsan SOX2 vs 4 omurgalı, global NW)
+     species  divergence_mya  protein_len  cds_len  protein_identity  dna_identity  hmg_box_identity  outside_hmg_identity
+        Fare              87          319      960             96.24         94.06             100.0                  96.0
+       Tavuk             319          315      948             93.38         85.34              98.6                  91.9
+     Kurbağa             352          311      936             88.36         80.21              98.6                  85.9
+Zebra balığı             429          315      948             86.79         81.39              97.1                  84.3
+
+Yorum:
+  * Protein özdeşliği ayrışma süresiyle düzenli düşüyor (Fare > Tavuk > Kurbağa > Zebra b.).
+  * DNA özdeşliği her türde proteinden düşük (sinonim, 3. kodon pozisyonu değişimleri).
+    Kurbağa ile Zebra balığında DNA özdeşliği birbirine çok yakın (Kurbağa biraz daha düşük):
+    uzak türlerde aynı pozisyonda tekrar tekrar değişim olur (doygunluk), DNA özdeşliği bir
+    tabana yaklaşır ve evrimsel mesafeyi ayırt etmek için protein daha güvenilir hale gelir.
+  * HMG-box (DNA'ya bağlanan domain) tüm türlerde neredeyse sabit; düşüşün büyük kısmı
+    domain dışındaki bölgelerden geliyor → domain güçlü arındırıcı seleksiyon altında.
+  * Ayrışma zamanları: TimeTree (Kumar ve ark. 2017) medyan tahminleri.

@@ -7,7 +7,7 @@
 | **Baran Asar** (22118080072) | A — Veri, dizi istatistikleri, mesafeler, Dot Plot | `src/fetch_data.py`, `src/sequence_stats.py`, `src/dotplot.py` → `outputs/A_baran/` |
 | **Mustafa Temur Turan** (22118080021) | B — Global/lokal hizalama, skorlama matrisleri, boşluk cezaları, homoloji | `src/dp_align.py`, `src/alignments.py` → `outputs/B_mustafa/` |
 
-Veri seti: İnsan, fare ve zebra balığı **SOX2** transkripsiyon faktörü (protein: UniProt, DNA: NCBI RefSeq CDS) + kontrol olarak **İnsan SRY** (SOX2 ile sadece HMG-box domainini paylaşan paralog).
+Veri seti: İnsan, fare ve zebra balığı **SOX2** transkripsiyon faktörü (protein: UniProt, DNA: NCBI RefSeq CDS) + kontrol olarak **İnsan SRY** (SOX2 ile sadece HMG-box domainini paylaşan paralog). Evrimsel mesafe merdiveni (B7) için ayrıca **tavuk** ve **kurbağa** (*Xenopus tropicalis*) SOX2 dizileri kullanılır.
 
 ## Klasör yapısı
 
@@ -20,6 +20,7 @@ bioinfo_project/
 ├── data/                    # FASTA dosyaları (hazır indirilmiş)
 │   ├── sox2_{human,mouse,zebrafish}_protein.fasta
 │   ├── sox2_{human,mouse,zebrafish}_cds.fasta
+│   ├── sox2_{chicken,frog}_{protein,cds}.fasta   # yalnızca B7
 │   └── sry_human_protein.fasta
 ├── src/
 │   ├── fetch_data.py        # [A] UniProt / NCBI'dan dizi indirme
@@ -127,6 +128,7 @@ Konsolda Türkçe karakterler bozuk görünürse önce `$env:PYTHONIOENCODING="u
 | `B6_scratch_vs_biopython_validation.csv` | Kendi NW/SW (Gotoh) uygulamamız vs Biopython: 14 ayarda skor karşılaştırması |
 | `B6_scratch_SW_SOX2_vs_SRY.txt` | Kendi SW'mizle SOX2–SRY hizalaması |
 | `B6_{nw,sw}_dp_table_example.png` | Ders örneği DP tabloları (GATTACA vs GCATGCU) + geri izleme yolu |
+| `B7_species_ladder_identity.csv`, `B7_identity_vs_divergence_time.png` | Evrimsel mesafe merdiveni: İnsan SOX2 vs fare, tavuk, kurbağa, zebra balığı (özdeşlik ve ayrışma süresi) |
 | `B_summary.txt` | Tüm sayısal sonuçlar ve evrimsel yorum |
 
 ## Öne çıkan sonuçlar
@@ -134,6 +136,7 @@ Konsolda Türkçe karakterler bozuk görünürse önce `$env:PYTHONIOENCODING="u
 - NW ve SW (afin boşluk için Gotoh) `src/dp_align.py` içinde **sıfırdan** yazıldı; projedeki 14 ayarın **14'ünde** optimal skor Biopython ile birebir aynı.
 
 - İnsan–Fare protein özdeşliği **%96,2**, İnsan–Zebra balığı **%86,8**: ayrışma süresi arttıkça özdeşlik düşüyor.
+- Tavuk ve kurbağa eklenince sıralama korunuyor (protein: fare %96,2 > tavuk %93,4 > kurbağa %88,4 > zebra balığı %86,8); HMG-box her türde **%97–100** özdeş kalıyor.
 - Farede başa yakın **2 aa (6 nt) insersiyon** var. Dot plot'ta köşegen kayması olarak görünüyor ve Hamming mesafesini %84'e şişiriyor; Levenshtein ise %3,8 veriyor.
 - HMG-box (41–109) zebra balığında bile **%97** korunmuş. Smith–Waterman, SOX2 vs SRY'de HMG-box'ı **%100 örtüşmeyle** buluyor.
 - DNA farklarının **%88'i (fare) / %72'si (zebra balığı)** kodonun 3. pozisyonunda: sinonim değişim, arındırıcı seleksiyon.

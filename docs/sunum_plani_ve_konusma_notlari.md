@@ -128,14 +128,17 @@ Bütün figürler `outputs/` klasöründe. Slaytta hangi dosyanın kullanılaca�
 **Konuşma notu (Mustafa):**
 > Boşluk cezası, hizalamaya boşluk eklemenin bedelidir. Linear modelde her boşluk karakterinin bedeli aynıdır. Affine modelde ise boşluğu açmak pahalı, uzatmak ucuzdur. Ceza çok küçük olunca, örneğin linear eksi 1'de, algoritma her yere küçük boşluklar serpiştiriyor: insan–zebra balığında 10 ayrı boşluk bloğu çıktı. Affine modelde bu sayı 2'ye iniyor ve boşluklar daha uzun oluyor. Biyolojik olarak affine daha gerçekçi, çünkü tek bir mutasyon olayı genellikle birkaç harfi birden ekler ya da siler. İnsan–farede de linear eksi 1 tek bir gerçek eklemeyi 5 parçaya bölüyor; affine ise doğru şekilde tek blok olarak gösteriyor.
 
-### Slayt 14 — Türler arası özdeşlik ve evrimsel yakınlık
-- Figür: `B5_identity_heatmaps.png`.
-- Protein: İnsan–Fare **%96,2**, İnsan–Zebra **%86,8**, Fare–Zebra %84,7.
-- DNA: İnsan–Fare **%94,1**, İnsan–Zebra **%81,4**.
+### Slayt 14 — Evrimsel mesafe merdiveni (B5 + B7)
+- Figür: `B7_identity_vs_divergence_time.png` (üç türün ısı haritası `B5_identity_heatmaps.png` raporda duruyor).
+- İnsan SOX2 ile özdeşlik (protein / DNA), ayrışma süresi TimeTree medyanı:
+  Fare ~87 My **%96,2 / %94,1** · Tavuk ~319 My **%93,4 / %85,3** · Kurbağa ~352 My **%88,4 / %80,2** · Zebra b. ~429 My **%86,8 / %81,4**.
+- HMG-box özdeşliği: %100 / %98,6 / %98,6 / %97,1. Domain dışı: %96,0 / %91,9 / %85,9 / %84,3.
+- Kurbağa DNA'sı zebra balığından biraz düşük: uzak türlerde DNA özdeşliği doygunluğa yaklaşır, protein daha güvenilir ölçü.
+- Tavuk ve kurbağa sadece bu analizde (B7) kullanılıyor; diğer bütün analizler üç türle.
 - DNA farklarının kodon pozisyonu: 3. pozisyon İnsan–Fare'de **%88**, İnsan–Zebra'da **%72** (`B5_codon_position_mismatches.csv`).
 
 **Konuşma notu (Mustafa):**
-> Bütün türleri birbiriyle global olarak hizalayıp özdeşlik matrisini çıkardık. İnsan ile fare yaklaşık 90 milyon yıl önce ayrıldı ve proteinleri yüzde 96 özdeş. Zebra balığıyla ayrışma yaklaşık 430 milyon yıl önce ve özdeşlik yüzde 87. Yani beklendiği gibi, türler ne kadar eskiden ayrıldıysa benzerlik o kadar düşük. Bir de şunu fark ettik: DNA özdeşliği protein özdeşliğinden hep daha düşük. DNA'daki farkların yüzde 72 ila 88'i kodonun üçüncü pozisyonunda. Bu değişimler genetik kodun dejenere olması sayesinde çoğunlukla amino asidi değiştirmiyor. Yani doğal seleksiyon protein dizisini koruyor; buna arındırıcı seleksiyon deniyor.
+> İnsan SOX2'yi dört omurgalıyla global olarak hizaladık. Ana analizdeki fare ve zebra balığının arasını doldurmak için tavuk ve kurbağa ekledik. Yatay eksende insanla ortak atadan ayrışma süresi var. Fare yaklaşık 87 milyon yıl önce ayrıldı ve protein yüzde 96 özdeş; tavukta yüzde 93, kurbağada 88, 430 milyon yıl önce ayrılan zebra balığında 87. Yani türler ne kadar eskiden ayrıldıysa benzerlik o kadar düşük. Sarı çizgi HMG-box: dört türde de yüzde 97 ile 100 arasında, neredeyse düz. Düşüş domain dışından geliyor. Bir de şunu fark ettik: DNA özdeşliği protein özdeşliğinden hep daha düşük. DNA'daki farkların yüzde 72 ila 88'i kodonun üçüncü pozisyonunda. Bu değişimler genetik kodun dejenere olması sayesinde çoğunlukla amino asidi değiştirmiyor. Yani doğal seleksiyon protein dizisini koruyor; buna arındırıcı seleksiyon deniyor.
 
 ### Slayt 15 — Korunmuşluk profili: HMG-box
 - Figür: `B5_conservation_profile_hmgbox.png`.

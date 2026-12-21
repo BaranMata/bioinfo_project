@@ -35,6 +35,13 @@ SOX2_SOURCES = {
     "zebrafish": ("Q6P0E1", "NM_213118", "Danio rerio (Zebra balığı)"),
 }
 
+# Evrimsel mesafe merdiveni için ek türler (yalnızca B7'de kullanılır; A1–B6 analizleri
+# üç ana türle çalışmaya devam eder). Ayrışma zamanları B7'de, TimeTree medyan tahminleri.
+LADDER_SOURCES = {
+    "chicken": ("P48430", "NM_205188", "Gallus gallus (Tavuk)"),
+    "frog":    ("Q6NVN0", "NM_213704", "Xenopus tropicalis (Batı pençeli kurbağa)"),
+}
+
 # Kontrol (paralog) dizisi: İnsan SRY. SOX2 ile sadece HMG-box domainini paylaşır;
 # lokal hizalamanın (Smith-Waterman) domain bulma gücünü göstermek için kullanılır.
 EXTRA_PROTEINS = {
@@ -65,7 +72,7 @@ def _save_single_record(fasta_text: str, out_path: Path, new_id: str, descriptio
 
 def fetch_all(force: bool = False) -> None:
     DATA_DIR.mkdir(exist_ok=True)
-    for species, (uniprot_acc, refseq_acc, label) in SOX2_SOURCES.items():
+    for species, (uniprot_acc, refseq_acc, label) in {**SOX2_SOURCES, **LADDER_SOURCES}.items():
         prot_path = DATA_DIR / f"sox2_{species}_protein.fasta"
         dna_path = DATA_DIR / f"sox2_{species}_cds.fasta"
 

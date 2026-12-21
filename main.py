@@ -36,7 +36,9 @@ TR = {"human": "İnsan", "mouse": "Fare", "zebrafish": "Zebra balığı"}
 
 def ensure_data():
     """data/ boşsa dizileri NCBI/UniProt'tan indirir."""
-    if not (DATA / "sox2_human_protein.fasta").exists():
+    needed = [DATA / f"sox2_{sp}_{kind}.fasta" for sp in ("human", "chicken", "frog")
+              for kind in ("protein", "cds")]
+    if not all(f.exists() for f in needed):
         print("data/ boş — diziler indiriliyor...")
         import fetch_data
         fetch_data.fetch_all()
@@ -338,6 +340,41 @@ def part_b(data):
                f"    {n_ok}/{len(val_df)} durumda optimal skor Biopython ile BİREBİR aynı.",
                "    Skor aynı olup özdeşlik/boşluk sayısı farklıysa: aynı skorlu birden fazla optimal hizalama",
                "    vardır (co-optimal); iki program eşitlikleri farklı sırayla çözer (tie-breaking)."]
+
+    # --- B7. Evrimsel mesafe merdiveni: İnsan SOX2 vs 4 omurgalı ----------------
+    # B5'teki aynı ayarlar (NW, BLOSUM62, gap −10/−0.5; DNA +5/−4) kullanılır, araya
+    # Tavuk ve Kurbağa eklenerek özdeşliğin ayrışma süresiyle nasıl düştüğü gösterilir.
+    ladder = [("mouse", "Fare", 87), ("chicken", "Tavuk", 319),
+              ("frog", "Kurbağa", 352), ("zebrafish", "Zebra balığı", 429)]   # milyon yıl, TimeTree medyan
+    lad = ss.load_dataset(DATA, species=("human",) + tuple(sp for sp, _, _ in ladder))
+    lad_rows = []
+    for sp, name, mya in ladder:
+        a_p, st_p = al.align_pair(lad["protein"]["human"], lad["protein"][sp], nw, "BLOSUM62")
+        _, st_n = al.align_pair(lad["dna"]["human"], lad["dna"][sp], nw_dna)
+        same, _, covered = al.conservation_profile(a_p, len(lad["protein"]["human"]))
+        seg = slice(*al.HMG_BOX_HUMAN_SOX2)
+        rest = covered.copy()
+        rest[seg] = False
+        lad_rows.append({"species": name, "divergence_mya": mya,
+                         "protein_len": len(lad["protein"][sp]), "cds_len": len(lad["dna"][sp]),
+                         "protein_identity": st_p["identity_percent"], "dna_identity": st_n["identity_percent"],
+                         "hmg_box_identity": round(100 * same[seg].mean(), 1),
+                         "outside_hmg_identity": round(100 * same[rest].mean(), 1)})
+    lad_df = pd.DataFrame(lad_rows)
+    lad_df.to_csv(OUT_B / "B7_species_ladder_identity.csv", index=False, encoding="utf-8-sig")
+    al.plot_divergence_ladder(lad_df, OUT_B / "B7_identity_vs_divergence_time.png")
+    report += ["", "B7. Evrimsel mesafe merdiveni (İnsan SOX2 vs 4 omurgalı, global NW)",
+               lad_df.to_string(index=False), "",
+               "Yorum:",
+               "  * Protein özdeşliği ayrışma süresiyle düzenli düşüyor (Fare > Tavuk > Kurbağa > Zebra b.).",
+               "  * DNA özdeşliği her türde proteinden düşük (sinonim, 3. kodon pozisyonu değişimleri).",
+               "    Kurbağa ile Zebra balığında DNA özdeşliği birbirine çok yakın (Kurbağa biraz daha düşük):",
+               "    uzak türlerde aynı pozisyonda tekrar tekrar değişim olur (doygunluk), DNA özdeşliği bir",
+               "    tabana yaklaşır ve evrimsel mesafeyi ayırt etmek için protein daha güvenilir hale gelir.",
+               "  * HMG-box (DNA'ya bağlanan domain) tüm türlerde neredeyse sabit; düşüşün büyük kısmı",
+               "    domain dışındaki bölgelerden geliyor → domain güçlü arındırıcı seleksiyon altında.",
+               "  * Ayrışma zamanları: TimeTree (Kumar ve ark. 2017) medyan tahminleri."]
+
     (OUT_B / "B_summary.txt").write_text("\n".join(report), encoding="utf-8")
     print("\n".join(report))
 
