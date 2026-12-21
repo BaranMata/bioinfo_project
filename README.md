@@ -52,15 +52,26 @@ macOS / Linux: `source .venv/bin/activate` kullanın.
 - `python main.py --part B` → sadece Mustafa'nın bölümü
 - `python src/fetch_data.py --force` → dizileri NCBI/UniProt'tan yeniden indir (internet gerekir; `data/` doluysa gerekmez)
 
-### Tarayıcı arayüzü (Streamlit)
+### Canlı demo: tarayıcı arayüzü (ana yol)
 
 ```powershell
 streamlit run app.py
 ```
 
-Tarayıcıda `http://localhost:8501` açılır. Sekmeler: veri seti ve istatistikler, Hamming/Levenshtein (serbest dizi girişi, DP tablosu), W/T ayarlı dot plot ve indel tespiti, ders örneği NW/SW tablosu (geri izleme yolu renkli), gerçek veride kendi NW/SW'miz vs Biopython, ve `outputs/` klasöründeki grafikler. Arayüz `src/` içindeki fonksiyonları kullanır, dosyaya bir şey yazmaz; sonuçlar `main.py` ve `demo.py` ile aynıdır.
+Tarayıcıda `http://localhost:8501` açılır. Arayüz `src/` içindeki aynı fonksiyonları çağırır, dosyaya bir şey yazmaz; sonuçlar `main.py` ve `demo.py` ile aynıdır.
 
-### Canlı demo
+| Sekme | Ne gösterir |
+|---|---|
+| Veri seti | Dizi uzunlukları, A/T/G/C oranları, GC-içeriği, amino asit dağılımı |
+| Mesafeler | Serbest girilen iki dizi için Hamming + Levenshtein ve DP tablosu; gerçek veride tür çiftleri |
+| Dot plot | W (pencere) ve T (eşik) kaydırıcılı dot plot, nokta yoğunluğu, indel (köşegen kayması) tespiti |
+| NW / SW tablosu | Ders örneği DP tablosu, geri izleme yolu turuncu, skor ve hizalama |
+| Gerçek veri hizalama | Kendi NW/SW (Gotoh) uygulamamız vs Biopython: skor, özdeşlik, boşluk açılışı, hizalama |
+| Proje çıktıları | `main.py`'nin `outputs/` klasörüne kaydettiği grafikler ve özet metinleri |
+
+### Canlı demo: terminal alternatifi
+
+Arayüz açılmazsa aynı sonuçları terminalden tek satırla alabilirsiniz. `nw` ve `sw` komutları DP tablosunu ve geri izlemeyi adım adım yazdırdığı için algoritmayı anlatırken de işe yarar.
 
 ```powershell
 python demo.py distance CACGTTA CACTTA                 # Hamming + Levenshtein DP tablosu
