@@ -15,6 +15,7 @@ Veri seti: İnsan, fare ve zebra balığı **SOX2** transkripsiyon faktörü (pr
 bioinfo_project/
 ├── main.py                  # her iki bölümü çalıştırır (--part A / B)
 ├── demo.py                  # sunumdaki canlı demo komutları
+├── app.py                   # tarayıcı arayüzü (streamlit run app.py)
 ├── requirements.txt
 ├── data/                    # FASTA dosyaları (hazır indirilmiş)
 │   ├── sox2_{human,mouse,zebrafish}_protein.fasta
@@ -50,6 +51,14 @@ macOS / Linux: `source .venv/bin/activate` kullanın.
 - `python main.py --part A` → sadece Baran'ın bölümü
 - `python main.py --part B` → sadece Mustafa'nın bölümü
 - `python src/fetch_data.py --force` → dizileri NCBI/UniProt'tan yeniden indir (internet gerekir; `data/` doluysa gerekmez)
+
+### Tarayıcı arayüzü (Streamlit)
+
+```powershell
+streamlit run app.py
+```
+
+Tarayıcıda `http://localhost:8501` açılır. Sekmeler: veri seti ve istatistikler, Hamming/Levenshtein (serbest dizi girişi, DP tablosu), W/T ayarlı dot plot ve indel tespiti, ders örneği NW/SW tablosu (geri izleme yolu renkli), gerçek veride kendi NW/SW'miz vs Biopython, ve `outputs/` klasöründeki grafikler. Arayüz `src/` içindeki fonksiyonları kullanır, dosyaya bir şey yazmaz; sonuçlar `main.py` ve `demo.py` ile aynıdır.
 
 ### Canlı demo
 
