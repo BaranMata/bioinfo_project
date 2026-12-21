@@ -36,7 +36,10 @@ BASES = list("ATGC")
 # ---------------------------------------------------------------- FASTA okuma
 def read_fasta(path):
     """Tek kayıtlı bir FASTA dosyasını okuyup SeqRecord döndürür."""
-    return next(SeqIO.parse(str(path), "fasta"))
+    # Başlıklarda Türkçe karakter var; işletim sisteminin varsayılan kodlamasına
+    # (Windows'ta cp1254) bırakmadan her yerde UTF-8 okuyoruz.
+    with open(path, encoding="utf-8") as handle:
+        return next(SeqIO.parse(handle, "fasta"))
 
 
 def load_dataset(data_dir, species=("human", "mouse", "zebrafish")):

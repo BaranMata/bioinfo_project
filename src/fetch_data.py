@@ -58,7 +58,8 @@ def _save_single_record(fasta_text: str, out_path: Path, new_id: str, descriptio
     record = next(SeqIO.parse(io.StringIO(fasta_text), "fasta"))
     record.id = new_id
     record.description = description
-    SeqIO.write(record, out_path, "fasta")
+    with open(out_path, "w", encoding="utf-8") as handle:
+        SeqIO.write(record, handle, "fasta")
     print(f"  ✔ {out_path.name:28s} {len(record.seq):5d} karakter")
 
 
