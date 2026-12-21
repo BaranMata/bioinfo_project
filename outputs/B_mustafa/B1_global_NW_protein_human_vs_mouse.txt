@@ -1,0 +1,39 @@
+Needleman–Wunsch (global) — SOX2 protein, İnsan vs Fare, BLOSUM62, gap −10/−0.5
+===============================================================================
+score                 : 1622.5
+aln_length            : 319
+identities            : 307
+identity_percent      : 96.24
+gaps_total            : 2
+gap_openings          : 1
+mean_gap_length       : 2.0
+seq1_range            : 1-317
+seq2_range            : 1-319
+coverage_1_percent    : 100.0
+coverage_2_percent    : 100.0
+similarity_percent    : 97.49
+
+target            0 MYNMMETELKPPGPQQTS--GGGGGNSTAAAAGGNQKNSPDRVKRPMNAFMVWSRGQRRK
+                  0 ||||||||||||||||.|--||||||.||||.||||||||||||||||||||||||||||
+query             0 MYNMMETELKPPGPQQASGGGGGGGNATAAATGGNQKNSPDRVKRPMNAFMVWSRGQRRK
+
+target           58 MAQENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKT
+                 60 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query            60 MAQENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKT
+
+target          118 LMKKDKYTLPGGLLAPGGNSMASGVGVGAGLGAGVNQRMDSYAHMNGWSNGSYSMMQDQL
+                120 ||||||||||||||||||||||||||||||||.|.||||||||||||||||||||||.||
+query           120 LMKKDKYTLPGGLLAPGGNSMASGVGVGAGLGGGLNQRMDSYAHMNGWSNGSYSMMQEQL
+
+target          178 GYPQHPGLNAHGAAQMQPMHRYDVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMALG
+                180 ||||||||||||||||||||||.|||||||||||||||||||||||||||||||||||||
+query           180 GYPQHPGLNAHGAAQMQPMHRYVVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMALG
+
+target          238 SMGSVVKSEASSSPPVVTSSSHSRAPCQAGDLRDMISMYLPGAEVPEPAAPSRLHMSQHY
+                240 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||.|||
+query           240 SMGSVVKSEASSSPPVVTSSSHSRAPCQAGDLRDMISMYLPGAEVPEPAAPSRLHMAQHY
+
+target          298 QSGPVPGTAINGTLPLSHM 317
+                300 |||||||||..|||||||| 319
+query           300 QSGPVPGTAKYGTLPLSHM 319
+

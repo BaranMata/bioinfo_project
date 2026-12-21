@@ -1,0 +1,7 @@
+﻿type,pair,len_1,len_2,hamming_first_N,N,hamming_percent,levenshtein,levenshtein_percent
+protein,human vs mouse,317,319,268,317,84.54,12,3.76
+protein,human vs zebrafish,317,315,278,315,88.25,40,12.62
+protein,mouse vs zebrafish,319,315,284,315,90.16,47,14.73
+dna_cds,human vs mouse,954,960,603,954,63.21,57,5.94
+dna_cds,human vs zebrafish,954,948,628,948,66.24,174,18.24
+dna_cds,mouse vs zebrafish,960,948,665,948,70.15,180,18.75

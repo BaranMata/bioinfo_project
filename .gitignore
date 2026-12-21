@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# demo.py --save çıktıları (her çalıştırmada yeniden üretilir)
+outputs/demo/
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store

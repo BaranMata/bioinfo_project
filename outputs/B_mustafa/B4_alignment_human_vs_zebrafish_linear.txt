@@ -1,0 +1,39 @@
+Global — İnsan vs Zebra balığı SOX2, BLOSUM62, Linear −1
+========================================================
+score                 : 1503.0
+aln_length            : 322
+identities            : 280
+identity_percent      : 86.96
+gaps_total            : 12
+gap_openings          : 10
+mean_gap_length       : 1.2
+seq1_range            : 1-317
+seq2_range            : 1-315
+coverage_1_percent    : 100.0
+coverage_2_percent    : 100.0
+similarity_percent    : 90.68
+
+target            0 MYNMMETELKPPGPQ-QTSGG-GGGNST-AAAAGGNQKNSPDRVKRPMNAFMVWSRGQRR
+                  0 ||||||||||||.||-.|-||-|--|-|-..--|.||||||||.||||||||||||||||
+query             0 MYNMMETELKPPAPQPNT-GGTG--N-TNSS--GNNQKNSPDRIKRPMNAFMVWSRGQRR
+
+target           57 KMAQENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTK
+                 60 |||||||||||||||||||||||||||.||||||||||||||||||||||||||||||||
+query            54 KMAQENPKMHNSEISKRLGAEWKLLSESEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTK
+
+target          117 TLMKKDKYTLPGGLLAPGGNSM-ASGVGVGAGLGAGVNQRMDSYAHMNGWSNGSYSMMQD
+                120 ||||||||||||||||||||.|-|-|||||||||||||||||||||||||.||.|.|||.
+query           114 TLMKKDKYTLPGGLLAPGGNGMGA-GVGVGAGLGAGVNQRMDSYAHMNGWTNGGYGMMQE
+
+target          176 QLGYPQHPGLNAHGAAQMQPMHRYDVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMA
+                180 ||||||||.||||..||||||||||.|||||||||.||||||||||||||||||.||||.
+query           173 QLGYPQHPSLNAHNTAQMQPMHRYDMSALQYNSMTNSQTYMNGSPTYSMSYSQQSTPGMT
+
+target          236 LGSMGSVVKSEASSSPPVVTSSSHSRA-PCQAGDLRDMISMYLPGAEVPEPAAPSRLHMS
+                240 |||||||||||.|||||||||||||||-.||.||||||||||||||||....|.||||||
+query           233 LGSMGSVVKSESSSSPPVVTSSSHSRAGQCQTGDLRDMISMYLPGAEVQDQSAQSRLHMS
+
+target          295 QHYQSGPVPGTAINGTLPLSHM 317
+                300 |||||.|||||.||||.||||| 322
+query           293 QHYQSAPVPGTTINGTIPLSHM 315
+

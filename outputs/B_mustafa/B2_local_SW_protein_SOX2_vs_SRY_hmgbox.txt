@@ -1,0 +1,27 @@
+Smith–Waterman (lokal) — İnsan SOX2 vs İnsan SRY (paralog): HMG-box tespiti
+===========================================================================
+score                 : 348.0
+aln_length            : 171
+identities            : 78
+identity_percent      : 45.61
+gaps_total            : 22
+gap_openings          : 6
+mean_gap_length       : 3.67
+seq1_range            : 31-200
+seq2_range            : 49-198
+coverage_1_percent    : 53.6
+coverage_2_percent    : 73.5
+similarity_percent    : 63.74
+
+target           30 GGNQK-NSPDRVKRPMNAFMVWSRGQRRKMAQENPKMHNSEISKRLGAEWKLLSETEKRP
+                  0 |.|.|-|..||||||||||.||||.||||||.|||.|.||||||.||..||.|.|.||.|
+query            48 GENSKGNVQDRVKRPMNAFIVWSRDQRRKMALENPRMRNSEISKQLGYQWKMLTEAEKWP
+
+target           89 FIDEAKRLRALHMKEHPDYKYRPRRKTKTLMKKDKYTLPGGLLAPGGNSMASGVGVGAGL
+                 60 |..||..|.|.|....|.||||||||.|-...|....||----|.......|.|------
+query           108 FFQEAQKLQAMHREKYPNYKYRPRRKAK-MLPKNCSLLP----ADPASVLCSEV------
+
+target          149 GAGVNQRMDSYAHMNGWSNGSYSMMQDQLGYPQHPGLNAHGAAQMQPMHRY 200
+                120 ------..|.............|.|..|||.--.|..||--|...|...|| 171
+query           157 ------QLDNRLYRDDCTKATHSRMEHQLGH--LPPINA--ASSPQQRDRY 198
+

@@ -1,0 +1,17 @@
+﻿pair,W,T,dots,density_percent
+protein human vs mouse,1,1,7022,6.94
+protein human vs mouse,3,2,1660,1.64
+protein human vs mouse,5,3,707,0.7
+protein human vs mouse,7,4,446,0.44
+dna human vs mouse,1,1,255320,27.88
+dna human vs mouse,3,3,21859,2.39
+dna human vs mouse,5,5,2817,0.31
+dna human vs mouse,7,7,886,0.1
+protein human vs zebrafish,1,1,6698,6.71
+protein human vs zebrafish,3,2,1517,1.52
+protein human vs zebrafish,5,3,618,0.62
+protein human vs zebrafish,7,4,389,0.39
+dna human vs zebrafish,1,1,244650,27.05
+dna human vs zebrafish,3,3,18971,2.1
+dna human vs zebrafish,5,5,2016,0.22
+dna human vs zebrafish,7,7,441,0.05

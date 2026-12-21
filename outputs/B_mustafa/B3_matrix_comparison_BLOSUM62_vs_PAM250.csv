@@ -1,0 +1,13 @@
+﻿pair,mode,matrix,score,aln_length,identities,identity_percent,gaps_total,gap_openings,mean_gap_length,seq1_range,seq2_range,coverage_1_percent,coverage_2_percent,similarity_percent
+İnsan vs Fare,global,BLOSUM62,1622.5,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,97.49
+İnsan vs Fare,global,PAM250,1458.5,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,98.43
+İnsan vs Fare,local,BLOSUM62,1622.5,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,97.49
+İnsan vs Fare,local,PAM250,1458.5,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,98.43
+İnsan vs Zebra b.,global,BLOSUM62,1474.0,318,276,86.79,4,2,2.0,1-317,1-315,100.0,100.0,91.51
+İnsan vs Zebra b.,global,PAM250,1371.0,318,276,86.79,4,2,2.0,1-317,1-315,100.0,100.0,95.28
+İnsan vs Zebra b.,local,BLOSUM62,1474.0,318,276,86.79,4,2,2.0,1-317,1-315,100.0,100.0,91.51
+İnsan vs Zebra b.,local,PAM250,1371.0,318,276,86.79,4,2,2.0,1-317,1-315,100.0,100.0,95.28
+SOX2 vs SRY,global,BLOSUM62,268.0,336,86,25.6,151,11,13.73,1-317,1-204,100.0,100.0,36.9
+SOX2 vs SRY,global,PAM250,297.5,336,80,23.81,151,10,15.1,1-317,1-204,100.0,100.0,39.88
+SOX2 vs SRY,local,BLOSUM62,348.0,171,78,45.61,22,6,3.67,31-200,49-198,53.6,73.5,63.74
+SOX2 vs SRY,local,PAM250,372.5,172,74,43.02,21,6,3.5,29-200,48-198,54.3,74.0,70.35

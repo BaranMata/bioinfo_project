@@ -1,0 +1,13 @@
+﻿pair,gap_model,model_type,score,aln_length,identities,identity_percent,gaps_total,gap_openings,mean_gap_length,seq1_range,seq2_range,coverage_1_percent,coverage_2_percent,similarity_percent
+İnsan vs Fare,Linear −1,linear,1635.0,321,307,95.64,6,5,1.2,1-317,1-319,100.0,100.0,96.88
+İnsan vs Fare,Linear −4,linear,1625.0,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,97.49
+İnsan vs Fare,Linear −10,linear,1613.0,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,97.49
+İnsan vs Fare,Affine −5/−2,affine,1626.0,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,97.49
+İnsan vs Fare,Affine −10/−0.5,affine,1622.5,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,97.49
+İnsan vs Fare,Affine −11/−1,affine,1621.0,319,307,96.24,2,1,2.0,1-317,1-319,100.0,100.0,97.49
+İnsan vs Zebra b.,Linear −1,linear,1503.0,322,280,86.96,12,10,1.2,1-317,1-315,100.0,100.0,90.68
+İnsan vs Zebra b.,Linear −4,linear,1487.0,318,278,87.42,4,4,1.0,1-317,1-315,100.0,100.0,91.82
+İnsan vs Zebra b.,Linear −10,linear,1463.0,318,278,87.42,4,4,1.0,1-317,1-315,100.0,100.0,91.82
+İnsan vs Zebra b.,Affine −5/−2,affine,1484.0,318,277,87.11,4,3,1.33,1-317,1-315,100.0,100.0,91.82
+İnsan vs Zebra b.,Affine −10/−0.5,affine,1474.0,318,276,86.79,4,2,2.0,1-317,1-315,100.0,100.0,91.51
+İnsan vs Zebra b.,Affine −11/−1,affine,1471.0,318,276,86.79,4,2,2.0,1-317,1-315,100.0,100.0,91.51

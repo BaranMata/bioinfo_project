@@ -1,0 +1,39 @@
+Smith–Waterman (lokal) — SOX2 protein, İnsan vs Zebra balığı, BLOSUM62, gap −10/−0.5
+====================================================================================
+score                 : 1474.0
+aln_length            : 318
+identities            : 276
+identity_percent      : 86.79
+gaps_total            : 4
+gap_openings          : 2
+mean_gap_length       : 2.0
+seq1_range            : 1-317
+seq2_range            : 1-315
+coverage_1_percent    : 100.0
+coverage_2_percent    : 100.0
+similarity_percent    : 91.51
+
+target            0 MYNMMETELKPPGPQQTSGGGGGNSTAAAAGGNQKNSPDRVKRPMNAFMVWSRGQRRKMA
+                  0 ||||||||||||.||...||.|...---..|.||||||||.|||||||||||||||||||
+query             0 MYNMMETELKPPAPQPNTGGTGNTN---SSGNNQKNSPDRIKRPMNAFMVWSRGQRRKMA
+
+target           60 QENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKTLM
+                 60 ||||||||||||||||||||||||.|||||||||||||||||||||||||||||||||||
+query            57 QENPKMHNSEISKRLGAEWKLLSESEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKTLM
+
+target          120 KKDKYTLPGGLLAPGGNSMASGVGVGAGLGAGVNQRMDSYAHMNGWSNGSYSMMQDQLGY
+                120 |||||||||||||||||.|..|||||||||||||||||||||||||.||.|.|||.||||
+query           117 KKDKYTLPGGLLAPGGNGMGAGVGVGAGLGAGVNQRMDSYAHMNGWTNGGYGMMQEQLGY
+
+target          180 PQHPGLNAHGAAQMQPMHRYDVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMALGSM
+                180 ||||.||||..||||||||||.|||||||||.||||||||||||||||||.||||.||||
+query           177 PQHPSLNAHNTAQMQPMHRYDMSALQYNSMTNSQTYMNGSPTYSMSYSQQSTPGMTLGSM
+
+target          240 GSVVKSEASSSPPVVTSSSHSRA-PCQAGDLRDMISMYLPGAEVPEPAAPSRLHMSQHYQ
+                240 |||||||.|||||||||||||||-.||.||||||||||||||||....|.||||||||||
+query           237 GSVVKSESSSSPPVVTSSSHSRAGQCQTGDLRDMISMYLPGAEVQDQSAQSRLHMSQHYQ
+
+target          299 SGPVPGTAINGTLPLSHM 317
+                300 |.|||||.||||.||||| 318
+query           297 SAPVPGTTINGTIPLSHM 315
+

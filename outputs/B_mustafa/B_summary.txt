@@ -1,0 +1,107 @@
+BÖLÜM B — HİZALAMA, SKORLAMA MATRİSLERİ ve BOŞLUK CEZALARI (Mustafa Temur Turan)
+================================================================================
+
+Varsayılan ayar: BLOSUM62, affine gap open −10 / extend −0.5 (EMBOSS needle/water)
+
+B1. Global (NW) protein İnsan vs Fare: score=1622.5, aln_length=319, identities=307, identity_percent=96.24, gaps_total=2, gap_openings=1, mean_gap_length=2.0, seq1_range=1-317, seq2_range=1-319, coverage_1_percent=100.0, coverage_2_percent=100.0, similarity_percent=97.49
+B1. Global (NW) DNA İnsan vs Fare:     score=4298.5, aln_length=960, identities=903, identity_percent=94.06, gaps_total=6, gap_openings=1, mean_gap_length=6.0, seq1_range=1-954, seq2_range=1-960, coverage_1_percent=100.0, coverage_2_percent=100.0
+
+B2. Lokal (SW) protein İnsan vs Zebra balığı: score=1474.0, aln_length=318, identities=276, identity_percent=86.79, gaps_total=4, gap_openings=2, mean_gap_length=2.0, seq1_range=1-317, seq2_range=1-315, coverage_1_percent=100.0, coverage_2_percent=100.0, similarity_percent=91.51
+    → İnsan ve zebra balığı SOX2 tüm boyunca benzer olduğu için SW neredeyse tüm diziyi
+      (1-317) hizaladı. Domain izolasyonunu net göstermek için kontrol olarak SRY kullanıldı:
+B2. Lokal (SW) İnsan SOX2 vs İnsan SRY:        score=348.0, aln_length=171, identities=78, identity_percent=45.61, gaps_total=22, gap_openings=6, mean_gap_length=3.67, seq1_range=31-200, seq2_range=49-198, coverage_1_percent=53.6, coverage_2_percent=73.5, similarity_percent=63.74
+    → SW'nin bulduğu SOX2 bölgesi 31-200; HMG-box (41–109) ile örtüşme 69/69 aa (%100).
+    → Aynı çift GLOBAL hizalanınca özdeşlik %25.6 (lokal: %45.61). Global, ilgisiz uçları da hizalamaya zorladığı için
+      korunmuş domaini 'sulandırır'; lokal hizalama domaini doğrudan izole eder.
+
+B3. Skorlama matrisi karşılaştırması
+             pair   mode   matrix  score  identity_percent  similarity_percent  gap_openings  aln_length seq1_range
+    İnsan vs Fare global BLOSUM62 1622.5             96.24               97.49             1         319      1-317
+    İnsan vs Fare global   PAM250 1458.5             96.24               98.43             1         319      1-317
+    İnsan vs Fare  local BLOSUM62 1622.5             96.24               97.49             1         319      1-317
+    İnsan vs Fare  local   PAM250 1458.5             96.24               98.43             1         319      1-317
+İnsan vs Zebra b. global BLOSUM62 1474.0             86.79               91.51             2         318      1-317
+İnsan vs Zebra b. global   PAM250 1371.0             86.79               95.28             2         318      1-317
+İnsan vs Zebra b.  local BLOSUM62 1474.0             86.79               91.51             2         318      1-317
+İnsan vs Zebra b.  local   PAM250 1371.0             86.79               95.28             2         318      1-317
+      SOX2 vs SRY global BLOSUM62  268.0             25.60               36.90            11         336      1-317
+      SOX2 vs SRY global   PAM250  297.5             23.81               39.88            10         336      1-317
+      SOX2 vs SRY  local BLOSUM62  348.0             45.61               63.74             6         171     31-200
+      SOX2 vs SRY  local   PAM250  372.5             43.02               70.35             6         172     29-200
+
+    Not: Ham skorlar farklı ölçeklerde olduğu için (PAM250'de değerler daha büyük, ör. W-W=17,
+    BLOSUM62'de 11) matrisler arası doğrudan skor karşılaştırması yanıltıcıdır;
+    özdeşlik/benzerlik yüzdeleri ve hizalanan bölge karşılaştırılmalıdır.
+
+B4. Boşluk cezası karşılaştırması (global, BLOSUM62)
+             pair       gap_model  score  identity_percent  gap_openings  gaps_total  mean_gap_length
+    İnsan vs Fare       Linear −1 1635.0             95.64             5           6             1.20
+    İnsan vs Fare       Linear −4 1625.0             96.24             1           2             2.00
+    İnsan vs Fare      Linear −10 1613.0             96.24             1           2             2.00
+    İnsan vs Fare    Affine −5/−2 1626.0             96.24             1           2             2.00
+    İnsan vs Fare Affine −10/−0.5 1622.5             96.24             1           2             2.00
+    İnsan vs Fare   Affine −11/−1 1621.0             96.24             1           2             2.00
+İnsan vs Zebra b.       Linear −1 1503.0             86.96            10          12             1.20
+İnsan vs Zebra b.       Linear −4 1487.0             87.42             4           4             1.00
+İnsan vs Zebra b.      Linear −10 1463.0             87.42             4           4             1.00
+İnsan vs Zebra b.    Affine −5/−2 1484.0             87.11             3           4             1.33
+İnsan vs Zebra b. Affine −10/−0.5 1474.0             86.79             2           4             2.00
+İnsan vs Zebra b.   Affine −11/−1 1471.0             86.79             2           4             2.00
+
+    Linear ceza küçükse (−1) hizalayıcı çok sayıda küçük boşluk açar (parçalı, biyolojik olarak
+    gerçekçi değil). Affine ceza boşluk AÇMAYI pahalı, UZATMAYI ucuz yaptığı için az sayıda,
+    daha uzun boşluk üretir — tek bir indel olayının birkaç harfi birden etkilemesine uygun.
+
+B5. Evrimsel homoloji
+Protein özdeşlik matrisi (%):
+           human  mouse  zebrafish
+human      100.0   96.2       86.8
+mouse       96.2  100.0       84.7
+zebrafish   86.8   84.7      100.0
+
+DNA (CDS) özdeşlik matrisi (%):
+           human  mouse  zebrafish
+human      100.0   94.1       81.4
+mouse       94.1  100.0       80.8
+zebrafish   81.4   80.8      100.0
+
+DNA uyumsuzluklarının kodon pozisyonuna dağılımı:
+                 pair  pos1  pos2  pos3  pos3_percent
+        İnsan vs Fare     6     0    45          88.2
+İnsan vs Zebra balığı    29    15   113          72.0
+
+HMG-box içi / dışı özdeşlik (İnsan referans):
+    İnsan vs Fare         : HMG-box içi %100.0  |  dışı %96.0
+    İnsan vs Zebra balığı : HMG-box içi %97.1  |  dışı %84.3
+    İnsan vs İnsan SRY    : HMG-box içi %66.7  |  dışı %31.7
+
+Yorum:
+  * İnsan–Fare (~90 milyon yıl ayrışma) protein özdeşliği %96.2, İnsan–Zebra balığı (~430 milyon yıl) %86.8.
+    Ayrışma süresi arttıkça özdeşlik düşüyor → beklenen evrimsel sıralama doğrulanıyor.
+  * DNA özdeşliği proteinden düşük (İnsan–Fare %94.1). Uyumsuzlukların %88'i (Fare) ve %72'i (Zebra b.)
+    kodonun 3. pozisyonunda; bunlar çoğunlukla amino asidi değiştirmeyen (sinonim) değişimler →
+    protein dizisi arındırıcı (purifying) seleksiyonla korunuyor.
+  * HMG-box (DNA'ya bağlanan domain) zebra balığında bile neredeyse tamamen korunmuş;
+    farklılıklar domain dışındaki düzenleyici/düşük karmaşıklıklı bölgelerde toplanıyor.
+  * SRY ile SOX2 sadece HMG-box'ta benzer: aynı ailenin (SOX/SRY) paralogları.
+
+B6. Kendi NW/SW (Gotoh, NumPy) uygulamamızın Biopython ile doğrulanması
+             pair    type   mode   matrix      gap  score_ours  score_biopython  identity_ours  identity_biopython  gap_open_ours  gap_open_biopython  ms_ours
+    İnsan vs Fare protein global BLOSUM62 -10/-0.5      1622.5           1622.5          96.24               96.24              1                   1      7.3
+    İnsan vs Fare     dna global    +5/−4 -10/-0.5      4298.5           4298.5          94.06               94.06              1                   1     28.3
+İnsan vs Zebra b. protein  local BLOSUM62 -10/-0.5      1474.0           1474.0          86.79               86.79              2                   2      7.9
+İnsan vs Zebra b.     dna global    +5/−4 -10/-0.5      3171.5           3171.5          81.39               81.39             11                  11     26.7
+      SOX2 vs SRY protein  local BLOSUM62 -10/-0.5       348.0            348.0          45.61               45.61              6                   6      5.7
+      SOX2 vs SRY protein global BLOSUM62 -10/-0.5       268.0            268.0          25.60               25.60             11                  11      5.1
+      SOX2 vs SRY protein  local   PAM250 -10/-0.5       372.5            372.5          43.02               43.02              6                   6      7.2
+      SOX2 vs SRY protein global   PAM250 -10/-0.5       297.5            297.5          23.81               23.81             10                  10      5.4
+İnsan vs Zebra b. protein global BLOSUM62    -1/-1      1503.0           1503.0          87.50               86.96              7                  10      6.5
+İnsan vs Zebra b. protein global BLOSUM62    -4/-4      1487.0           1487.0          87.42               87.42              4                   4      6.8
+İnsan vs Zebra b. protein global BLOSUM62  -10/-10      1463.0           1463.0          87.42               87.42              4                   4      6.2
+İnsan vs Zebra b. protein global BLOSUM62    -5/-2      1484.0           1484.0          87.11               87.11              3                   3      6.0
+İnsan vs Zebra b. protein global BLOSUM62 -10/-0.5      1474.0           1474.0          86.79               86.79              2                   2      5.9
+İnsan vs Zebra b. protein global BLOSUM62   -11/-1      1471.0           1471.0          86.79               86.79              2                   2      6.1
+
+    14/14 durumda optimal skor Biopython ile BİREBİR aynı.
+    Skor aynı olup özdeşlik/boşluk sayısı farklıysa: aynı skorlu birden fazla optimal hizalama
+    vardır (co-optimal); iki program eşitlikleri farklı sırayla çözer (tie-breaking).

@@ -1,0 +1,82 @@
+Needleman–Wunsch (global) — SOX2 CDS, İnsan vs Fare, match +5 / mismatch −4, gap −10/−0.5
+=========================================================================================
+score                 : 4298.5
+aln_length            : 960
+identities            : 903
+identity_percent      : 94.06
+gaps_total            : 6
+gap_openings          : 1
+mean_gap_length       : 6.0
+seq1_range            : 1-954
+seq2_range            : 1-960
+coverage_1_percent    : 100.0
+coverage_2_percent    : 100.0
+
+target            0 ATGTACAACATGATGGAGACGGAGCTGAAGCCGCCGGGCCCGCAGCAAACTTCGGGGGGC
+                  0 |||||.||||||||||||||||||||||||||||||||||||||||||.|||||||||||
+query             0 ATGTATAACATGATGGAGACGGAGCTGAAGCCGCCGGGCCCGCAGCAAGCTTCGGGGGGC
+
+target           60 GGCGGC------GGCAACTCCACCGCGGCGGCGGCCGGCGGCAACCAGAAAAACAGCCCG
+                 60 ||||||------||||||.||||.|||||||||.||||||||||||||||.|||||||||
+query            60 GGCGGCGGAGGAGGCAACGCCACGGCGGCGGCGACCGGCGGCAACCAGAAGAACAGCCCG
+
+target          114 GACCGCGTCAAGCGGCCCATGAATGCCTTCATGGTGTGGTCCCGCGGGCAGCGGCGCAAG
+                120 ||||||||||||.||||||||||.|||||||||||.||||||||.|||||||||||.|||
+query           120 GACCGCGTCAAGAGGCCCATGAACGCCTTCATGGTATGGTCCCGGGGGCAGCGGCGTAAG
+
+target          174 ATGGCCCAGGAGAACCCCAAGATGCACAACTCGGAGATCAGCAAGCGCCTGGGCGCCGAG
+                180 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||.|||
+query           180 ATGGCCCAGGAGAACCCCAAGATGCACAACTCGGAGATCAGCAAGCGCCTGGGCGCGGAG
+
+target          234 TGGAAACTTTTGTCGGAGACGGAGAAGCGGCCGTTCATCGACGAGGCTAAGCGGCTGCGA
+                240 ||||||||||||||.|||||.||||||||||||||||||||||||||.|||||||||||.
+query           240 TGGAAACTTTTGTCCGAGACCGAGAAGCGGCCGTTCATCGACGAGGCCAAGCGGCTGCGC
+
+target          294 GCGCTGCACATGAAGGAGCACCCGGATTATAAATACCGGCCCCGGCGGAAAACCAAGACG
+                300 ||.||||||||||||||||||||||||||||||||||||||.||||||||||||||||||
+query           300 GCTCTGCACATGAAGGAGCACCCGGATTATAAATACCGGCCGCGGCGGAAAACCAAGACG
+
+target          354 CTCATGAAGAAGGATAAGTACACGCTGCCCGGCGGGCTGCTGGCCCCCGGCGGCAATAGC
+                360 ||||||||||||||||||||||||||.|||||.||..||||||||||||||||.||.|||
+query           360 CTCATGAAGAAGGATAAGTACACGCTTCCCGGAGGCTTGCTGGCCCCCGGCGGGAACAGC
+
+target          414 ATGGCGAGCGGGGTCGGGGTGGGCGCCGGCCTGGGCGCGGGCGTGAACCAGCGCATGGAC
+                420 ||||||||||||||.||||||||||||||||||||.||||||||||||||||||||||||
+query           420 ATGGCGAGCGGGGTTGGGGTGGGCGCCGGCCTGGGTGCGGGCGTGAACCAGCGCATGGAC
+
+target          474 AGTTACGCGCACATGAACGGCTGGAGCAACGGCAGCTACAGCATGATGCAGGACCAGCTG
+                480 ||.||||||||||||||||||||||||||||||||||||||||||||||||||.||||||
+query           480 AGCTACGCGCACATGAACGGCTGGAGCAACGGCAGCTACAGCATGATGCAGGAGCAGCTG
+
+target          534 GGCTACCCGCAGCACCCGGGCCTCAATGCGCACGGCGCAGCGCAGATGCAGCCCATGCAC
+                540 ||||||||||||||||||||||||||.||.||||||||.||.||||||||.||.||||||
+query           540 GGCTACCCGCAGCACCCGGGCCTCAACGCTCACGGCGCGGCACAGATGCAACCGATGCAC
+
+target          594 CGCTACGACGTGAGCGCCCTGCAGTACAACTCCATGACCAGCTCGCAGACCTACATGAAC
+                600 |||||||||||.||||||||||||||||||||||||||||||||||||||||||||||||
+query           600 CGCTACGACGTCAGCGCCCTGCAGTACAACTCCATGACCAGCTCGCAGACCTACATGAAC
+
+target          654 GGCTCGCCCACCTACAGCATGTCCTACTCGCAGCAGGGCACCCCTGGCATGGCTCTTGGC
+                660 ||||||||||||||||||||||||||||||||||||||||||||.||.|||||.||.|||
+query           660 GGCTCGCCCACCTACAGCATGTCCTACTCGCAGCAGGGCACCCCCGGTATGGCGCTGGGC
+
+target          714 TCCATGGGTTCGGTGGTCAAGTCCGAGGCCAGCTCCAGCCCCCCTGTGGTTACCTCTTCC
+                720 ||||||||.||.||||||||||||||||||||||||||||||||.|||||||||||||||
+query           720 TCCATGGGCTCTGTGGTCAAGTCCGAGGCCAGCTCCAGCCCCCCCGTGGTTACCTCTTCC
+
+target          774 TCCCACTCCAGGGCGCCCTGCCAGGCCGGGGACCTCCGGGACATGATCAGCATGTATCTC
+                780 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||.|||
+query           780 TCCCACTCCAGGGCGCCCTGCCAGGCCGGGGACCTCCGGGACATGATCAGCATGTACCTC
+
+target          834 CCCGGCGCCGAGGTGCCGGAACCCGCCGCCCCCAGCAGACTTCACATGTCCCAGCACTAC
+                840 ||||||||||||||||||||.|||||.||.|||||.|||||.||||||.|||||||||||
+query           840 CCCGGCGCCGAGGTGCCGGAGCCCGCTGCGCCCAGTAGACTGCACATGGCCCAGCACTAC
+
+target          894 CAGAGCGGCCCGGTGCCCGGCACGGCCATTAACGGCACACTGCCCCTCTCACACATGTGA
+                900 |||||||||||||||||||||||||||||||||||||||||||||||.||.|||||||||
+query           900 CAGAGCGGCCCGGTGCCCGGCACGGCCATTAACGGCACACTGCCCCTGTCGCACATGTGA
+
+target          954 
+                960 
+query           960 
+
