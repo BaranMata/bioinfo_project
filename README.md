@@ -35,7 +35,9 @@ bioinfo_project/
     ├── SOX2_Proje_Raporu.pdf / SOX2_Project_Report.pdf   # rapor (TR / EN)
     ├── SOX2_Proje_Rehberi.pdf                            # ekip içi teknik rehber
     ├── SOX2_Sunum.pdf / SOX2_Sunum.pptx                  # slaytlar (konuşmacı notlu)
-    └── sunum_plani_ve_konusma_notlari.md
+    ├── SOX2_Slides_EN.pdf / SOX2_Slides_EN.pptx          # slaytların İngilizcesi (İngilizce konuşmacı notlu)
+    ├── sunum_plani_ve_konusma_notlari.md
+    └── speaker_notes_EN.md                               # konuşma notlarının İngilizcesi
 ```
 
 ## Kurulum ve çalıştırma (Windows PowerShell)
