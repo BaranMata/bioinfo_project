@@ -1,0 +1,9 @@
+# Canlı demo ayarları: açık tema (projektörde okunur), Deploy düğmesi gizli
+[theme]
+base = "light"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

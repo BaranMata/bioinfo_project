@@ -2,173 +2,120 @@
 
 **Konu:** Comparative DNA and Protein Sequence Alignment Using Dot Plot Matrices and Dynamic Programming Algorithms (Needleman–Wunsch & Smith–Waterman) in Python
 
-**Süre önerisi:** ~15 dakika. Baran ~7 dk (Slayt 1–8), Mustafa ~7 dk (Slayt 9–16), ~3 dk canlı demo (Slayt 17), 1 dk ortak kapanış (Slayt 18–19).
+**Süre:** kişi başı 5 dakika, demo dahil. Toplam 10 dakika, ardından 5 dakika soru-cevap. Ders kuralı canlı demo dahil **en az 10 dakika** istiyor; acele edip kısaltmayın.
 
-Bütün figürler `outputs/` klasöründe. Slaytta hangi dosyanın kullanılacağı her slaytın altında yazıyor. Konuşma notlarındaki sayıların hepsi `outputs/A_baran/A_summary.txt` ve `outputs/B_mustafa/B_summary.txt` dosyalarından alındı.
+| Kim | Slayt | İçerik | Süre |
+|---|---|---|---|
+| Baran | 1–5 | Giriş, veri, mesafeler, dot plot, indel | 3:20 |
+| Baran | 6 | Canlı demo: mesafe ve dot plot | 1:40 |
+| Mustafa | 7–11 | NW / SW, sonuçlar, kendi kodumuz, ayarlar, homoloji | 3:15 |
+| Mustafa | 12 | Canlı demo: NW ve SW | 1:25 |
+| Mustafa | 13 | Sonuç ve teşekkür | 0:20 |
+| — | 14 | Kaynaklar (anlatılmaz, soru-cevapta açık kalabilir) | — |
+
+Slaytlar: `SOX2_Sunum.pdf` / `SOX2_Sunum.pptx` (aynı notlar PowerPoint'in not bölümünde de var). İngilizcesi: `SOX2_Slides_EN.pdf` / `.pptx` ve `speaker_notes_EN.md`. Sayıların hepsi `outputs/A_baran/A_summary.txt` ve `outputs/B_mustafa/B_summary.txt` dosyalarından alındı.
+
+## Sunumdan önce (demo hazırlığı)
+
+1. Proje klasöründe arayüzü başlatın ve tarayıcıyı açık bırakın:
+   ```powershell
+   .\.venv\Scripts\python.exe -m streamlit run app.py
+   ```
+2. Tarayıcıda `http://localhost:8501` açılır. Yazılar küçük kalırsa `Ctrl` ve `+` ile büyütün.
+3. Demo adımlarını bir kez baştan sona deneyin, sonra sayfayı yenileyin (`F5`); ayarlar başa döner.
+4. Slaytlar ve tarayıcı aynı anda açık olsun, aralarında `Alt+Tab` ile geçin.
+5. Arayüz açılmazsa: 6. ve 12. slaytlarda beklenen sonuçlar yazıyor, oradan anlatın. Terminal yedeği: `python demo.py dotplot --type protein -w 5 -t 3` ve `python demo.py align --pair sox2-sry --mode local`.
 
 ---
 
-## BÖLÜM A — BARAN'IN ANLATACAĞI KISIM
+## BÖLÜM A — BARAN (5:00)
 
-### Slayt 1 — Başlık
-- Proje başlığı, iki isim ve öğrenci numaraları, ders adı.
-- Altına küçük not: "Bölüm A: Baran Asar · Bölüm B: Mustafa Temur Turan".
+### Slayt 1 — Başlık (0:20)
 
 **Konuşma notu (Baran):**
-> Merhaba, biz Baran ve Mustafa. Projemizde farklı türlerden aynı geni karşılaştırdık ve bunu iki yolla yaptık: grafiksel olarak dot plot ile, sayısal olarak da dinamik programlama tabanlı hizalama algoritmalarıyla. Sunumun ilk yarısında ben verileri, temel istatistikleri ve dot plot'u anlatacağım; ikinci yarıda Mustafa hizalama algoritmalarını ve skorlama ayarlarının etkisini anlatacak.
+> Merhaba, biz Baran ve Mustafa. Aynı geni farklı türlerde karşılaştırdık ve bunu iki yolla yaptık: grafiksel olarak dot plot ile, sayısal olarak dinamik programlama ile. Ben veriyi, mesafeleri ve dot plot'u anlatacağım; Mustafa hizalama algoritmalarını anlatacak.
 
-### Slayt 2 — Amaç ve veri seti
-- Soru: Aynı gen insan, fare ve zebra balığında ne kadar benzer? Hangi bölgeler korunmuş?
-- Gen: **SOX2**. Kök hücre ve sinir sistemi gelişiminde rol oynayan bir transkripsiyon faktörü. DNA'ya **HMG-box** domaini ile bağlanır.
-- Tablo: 3 tür × protein (UniProt) + DNA/CDS (NCBI). Uzunluklar: 317 / 319 / 315 aa ve 954 / 960 / 948 nt.
-- Kontrol dizisi: İnsan **SRY**. SOX2 ile sadece HMG-box'ı paylaşan bir paralog.
-- Araçlar: Python, Biopython, NumPy, Matplotlib, Pandas.
+### Slayt 2 — Veri seti (0:40)
 
 **Konuşma notu (Baran):**
-> SOX2'yi seçtik, çünkü omurgalılarda çok iyi korunmuş bir gen ve içinde HMG-box denen, DNA'ya bağlanan net bir domain var. Bu domain bize "korunmuş bölge nerede?" sorusunu test etme imkânı veriyor. Proteinleri UniProt'tan, DNA'yı NCBI'dan indirdik. DNA'da mRNA'nın tamamını değil, sadece proteini kodlayan kısmı, yani CDS'yi aldık. Bu sayede DNA ve protein karşılaştırmaları aynı bölgeyi temsil ediyor. Kontrol olarak bir de insan SRY proteini ekledik; onu Mustafa kullanacak.
+> Genimiz SOX2. Kök hücrelerde ve sinir sistemi gelişiminde önemli bir transkripsiyon faktörü. DNA'ya HMG-box adlı bir domain ile bağlanıyor. Sorumuz şu: bu gen insan, fare ve zebra balığında ne kadar benzer ve hangi bölgesi korunmuş? Proteinleri UniProt'tan, DNA'yı NCBI'dan aldık. DNA'da sadece proteini kodlayan bölgeyi, yani CDS'yi kullandık; böylece DNA ve protein aynı bölgeyi temsil ediyor. SRY ise kontrolümüz: SOX2 ile sadece HMG-box'ı paylaşıyor.
 
-### Slayt 3 — Proje mimarisi
-- Klasör yapısı diyagramı: `data/` → `src/` (A: `sequence_stats.py`, `dotplot.py` | B: `alignments.py`) → `outputs/A_baran`, `outputs/B_mustafa`.
-- `python main.py` tek komutla bütün tablo ve grafikleri üretiyor.
+### Slayt 3 — Mesafe ölçüleri (0:50)
 
 **Konuşma notu (Baran):**
-> Kodu iki bölüme ayırdık. Benim modüllerim dizileri okuyor, istatistik ve mesafe hesaplıyor, dot plot çiziyor; Mustafa'nın modülü hizalamaları yapıyor. main.py dosyası ikisini sırayla çalıştırıp bütün figürleri ve tabloları outputs klasörüne kaydediyor. Yani proje tek komutla baştan sona tekrar üretilebiliyor.
+> İki dizinin farkını iki ölçüyle hesapladık. Hamming aynı sıradaki harfleri karşılaştırır; ekleme ve silmeyi göremez. Levenshtein ise bir diziyi diğerine çevirmek için gereken en az ekleme, silme ve değiştirme sayısıdır ve dinamik programlamayla bulunur. Sonuç çok çarpıcı: insan ve fare proteininde Hamming yüzde 84 buçuk fark gösteriyor, Levenshtein sadece yüzde 3,8, yani 12 işlem. Çünkü farede başa yakın 2 amino asitlik bir ekleme var. Ondan sonra her şey kayıyor ve Hamming kayan harfleri farklı sayıyor. Yani akraba dizilerde eklemeyi tanıyan bir ölçü şart.
 
-### Slayt 4 — Nükleotid bileşimi ve GC-içeriği
-- Figür: `A1_base_composition_gc.png`.
-- GC-içeriği: İnsan **%65,8**, Fare **%66,0**, Zebra balığı **%60,0**.
-- Yan figür (isteğe bağlı): `A1_amino_acid_composition.png`. İnsanda en sık amino asitler: S %11,4, G %11,0, A %8,2, P %8,2.
+### Slayt 4 — Dot plot (0:50)
 
 **Konuşma notu (Baran):**
-> İlk analiz baz bileşimi. Memelilerde SOX2'nin GC oranı yüzde 66 civarında, zebra balığında ise yüzde 60. G ile C arasında üç, A ile T arasında iki hidrojen bağı var; bu yüzden GC oranı yüksek DNA daha kararlıdır. Protein tarafında serin, glisin, alanin ve prolin çok fazla. Bunlar SOX2'nin domain dışındaki esnek, düşük karmaşıklıklı bölgelerine işaret ediyor; bunu birazdan dot plot'ta da göreceğiz.
+> Dot plot'ta bir diziyi satıra, diğerini sütuna yazıp eşleşen yerlere nokta koyuyoruz. DNA'da sadece 4 harf olduğu için en soldaki ham grafikte hücrelerin yaklaşık yüzde 28'i dolu; çoğu şans eseri. Çözüm kayan pencere: tek harfe değil, W uzunluğunda bir parçaya bakıyoruz ve en az T eşleşme varsa nokta koyuyoruz. Pencere 7 olunca yoğunluk yüzde 0,1'e iniyor. Geriye ana köşegen, yani gerçek benzerlik kalıyor. Köşegenin baştan sona uzanması da iki genin tüm boyunca akraba olduğunu gösteriyor.
 
-### Slayt 5 — Hamming ve Levenshtein mesafesi
-- Figür: `A2_levenshtein_example_table.png` (CACGTTA → CACTTA, mesafe 1).
-- Tablo (`A2_distances_hamming_levenshtein.csv`):
+### Slayt 5 — İndel tespiti (0:40)
 
-| Çift (protein) | Hamming (ilk N poz.) | Levenshtein |
+**Konuşma notu (Baran):**
+> Burada insan ve fare proteininin başına yakınlaştık. 19. amino asit civarında köşegen iki birim kayıyor. Bu, az önceki 2 amino asitlik eklemenin ta kendisi. DNA'da aynı yerde 6 nükleotidlik kayma var; 6, 3'ün katı olduğu için okuma çerçevesi bozulmuyor. HMG-box'ta ise köşegen zebra balığında bile hiç kopmuyor; yani bu bölge yaklaşık 430 milyon yıldır korunmuş. Şimdi bunu canlı gösterelim.
+
+### Slayt 6 — Canlı demo, Bölüm A (1:40)
+
+| Adım | Ne yapılacak | Beklenen sonuç |
 |---|---|---|
-| İnsan–Fare | %84,5 | **%3,8** (12 işlem) |
-| İnsan–Zebra b. | %88,3 | **%12,6** (40 işlem) |
-
-- Mesaj: Hamming indel'i göremez, Levenshtein görür.
-
-**Konuşma notu (Baran):**
-> İki dizinin ne kadar farklı olduğunu ölçmek için iki mesafe kullandık. Hamming mesafesi sadece aynı pozisyondaki harflerin farklı olup olmadığına bakıyor; bu yüzden eşit uzunlukta diziler ister ve ekleme ya da silmeyi göremez. Levenshtein ise dinamik programlamayla ekleme, silme ve değiştirme işlemlerinin en az sayısını buluyor; tablodaki örnekte tek bir silme yeterli. Gerçek veride sonuç çok çarpıcı: insan ve fare proteini için Hamming yüzde 84 fark gösteriyor, Levenshtein ise sadece yüzde 4. Sebebi, farede başa yakın 2 amino asitlik bir ekleme olması. Hamming bu eklemeden sonraki bütün pozisyonları kaymış olarak "farklı" sayıyor. Yani homolog diziler için ekleme ve silmeyi tanıyan bir ölçü şart.
-
-### Slayt 6 — Dot plot ve gürültü filtresi (DNA)
-- Figür: `A3_dotplot_dna_human_vs_mouse.png`.
-- Formül: pencere W içinde en az T eşleşme varsa nokta.
-- Nokta yoğunluğu: W=1 → **%27,9**, W=3 → %2,4, W=5 → %0,31, W=7 → **%0,10**.
+| 1 | **Mesafeler** sekmesi. `CACGTTA` ve `CACTTA` hazır gelir. | Levenshtein 1, Hamming tanımsız |
+| 2 | Aşağıda **Hesapla** düğmesi (protein). | İnsan–Fare: %84,54 / %3,76 |
+| 3 | **Dot plot** sekmesi, Protein ve Fare. **Pencere W** = 1. | 7.022 nokta, %6,94 |
+| 4 | **Pencere W** = 5 (T kendiliğinden 3 olur). | 707 nokta, %0,70; tabloda 19. pozisyon, +2 |
 
 **Konuşma notu (Baran):**
-> Dot plot'ta bir diziyi yatay, diğerini dikey eksene yazıyoruz ve harfler aynıysa o hücreye nokta koyuyoruz. DNA'da sadece 4 harf olduğu için en soldaki ham grafikte noktaların neredeyse yüzde 28'i şans eseri; grafik siyaha boğuluyor. Bunu çözmek için kayan pencere kullandık: tek tek harflere bakmak yerine W uzunluğunda bir parçaya bakıyoruz ve en az T harf eşleşiyorsa nokta koyuyoruz. W büyüdükçe gürültü yüzde 28'den yüzde 0,1'e iniyor; geriye sadece gerçek benzerliği gösteren ana köşegen kalıyor. GC oranı yüksek DNA'da gevşek eşikler gürültüyü azaltmadığı için DNA'da pencerenin tamamının eşleşmesini istedik.
-
-### Slayt 7 — Protein dot plot ve HMG-box
-- Figür: `A3_dotplot_protein_human_vs_zebrafish.png` (kırmızı kutu = HMG-box).
-- Ana köşegen baştan sona kesintisiz → diziler tüm boyunca homolog.
-- HMG-box içinde köşegen hiç kopmuyor.
-- Köşegenin dışındaki küçük yoğun bloklar (~20 ve ~145. pozisyonlar) → tekrarlı, düşük karmaşıklıklı bölgeler.
-
-**Konuşma notu (Baran):**
-> Proteinde 20 farklı amino asit olduğu için gürültü daha az, ama filtre yine fark yaratıyor. İnsan ve zebra balığı arasında yaklaşık 430 milyon yıllık bir ayrışma olmasına rağmen köşegen baştan sona görünüyor. Kırmızı kutu HMG-box domaini; çizginin burada hiç kopmadığını görüyoruz. Köşegen dışındaki küçük yoğun kareler glisin ve alanin tekrarlarından kaynaklanıyor.
-
-### Slayt 8 — Tekrarlar ve indel kaymaları
-- Sol: `A4_dotplot_self_human_protein_repeats.png`. Kendisiyle karşılaştırmada ana köşegen kesin; yandaki bloklar tekrar.
-- Sağ: `A5_indel_zoom_protein_human_vs_mouse.png`. Yaklaşık 19. pozisyonda köşegen **+2** kayıyor, yani farede 2 aa insersiyon var. DNA'da aynı yerde **6 nt** kayma görülüyor (`A5_indel_zoom_dna_human_vs_mouse.png`).
-- Otomatik tespit: kod uzun köşegen parçalarını bulup aradaki offset farkını raporluyor.
-
-**Konuşma notu (Baran):**
-> Bir diziyi kendisiyle karşılaştırınca ana köşegen her zaman tam çıkar; önemli olan yanındaki ek çizgi ve bloklar, çünkü bunlar tekrarları gösterir. Sağdaki yakınlaştırmada insan ve fareyi görüyorsunuz: yaklaşık 19. amino asitte köşegen iki birim sağa kayıyor. Bu, farede 2 amino asitlik bir ekleme olduğu anlamına geliyor. DNA'da aynı yerde 6 nükleotidlik kayma var; 6, 3'ün katı olduğu için okuma çerçevesi bozulmuyor. Bu kaymayı kodumuz otomatik olarak buluyor. Grafiksel analiz burada bitiyor; bu benzerliği sayısal olarak nasıl ölçtüğümüzü Mustafa anlatacak.
+> Bu arayüz kendi yazdığımız kodu çağırıyor. İki kısa dizimiz var, ikincisinde G silinmiş. Levenshtein 1 diyor; Hamming ise uzunluklar farklı olduğu için tanımsız. Aynı hesabı gerçek veride yapıyorum: yüzde 84 buçuğa karşı yüzde 3,8. Şimdi dot plot'a geçiyorum. İnsan ve fare proteini seçili. Pencereyi 1 yapınca 7 bin nokta var, grafik gürültülü; köşegen zor seçiliyor. 5'e çıkarıyorum: 700 nokta kaldı ve köşegen netleşti. Kırmızı kutu HMG-box. Sağdaki tabloda kodumuz kaymayı kendisi buldu: 19. pozisyon, artı 2. Bu benzerliği sayısal olarak nasıl ölçtüğümüzü Mustafa anlatacak.
 
 ---
 
-## BÖLÜM B — MUSTAFA'NIN ANLATACAĞI KISIM
+## BÖLÜM B — MUSTAFA (5:00)
 
-### Slayt 9 — Global ve lokal hizalama (kavram)
-- Needleman–Wunsch (global): uçtan uca hizalar; tablo boşluk cezalarıyla başlar; geri izleme **sağ alt köşeden** başlar.
-- Smith–Waterman (lokal): negatif değerler 0 yapılır; geri izleme **tablodaki en büyük değerden** başlar ve 0'da durur.
-- İkisinin karmaşıklığı da O(n·m). Biopython `PairwiseAligner` ile uygulandı.
-- Ayarlar: BLOSUM62, gap open −10 / extend −0.5 (EMBOSS needle/water varsayılanı).
+### Slayt 7 — Global ve lokal hizalama (0:45)
 
 **Konuşma notu (Mustafa):**
-> Baran'ın gösterdiği benzerliği şimdi sayıya çeviriyoruz. İki temel algoritma var. Needleman–Wunsch global hizalama yapar: iki diziyi baştan sona hizalar ve skor tablosunun sağ alt köşesinden geri izlemeye başlar. Smith–Waterman lokal hizalama yapar: tablodaki negatif değerleri sıfıra çeker ve en yüksek skorlu hücreden başlayıp sıfıra gelene kadar geri izler. Böylece sadece en benzer alt bölgeyi bulur. İkisi de dinamik programlama kullanır ve süreleri iki dizinin uzunluklarının çarpımıyla orantılıdır. Biz Biopython'daki PairwiseAligner'ı kullandık.
+> Teşekkürler Baran. İki algoritma kullandık. İkisi de bir skor tablosu dolduruyor; her hücre üç seçeneğin en iyisi: çapraz gelirsek eşleşme ya da uyumsuzluk, yukarıdan veya soldan gelirsek boşluk. Needleman–Wunsch globaldir: dizileri baştan sona hizalar ve geri izlemeye sağ alt köşeden başlar. Smith–Waterman lokaldir: negatif değerleri sıfır yapar, en büyük hücreden başlar ve sıfırda durur. Yani sadece en benzer bölgeyi bulur. Yakın türler için globali, ortak bir domain aramak için lokali kullandık.
 
-### Slayt 10 — Global hizalama: İnsan vs Fare
-- Dosyalar: `B1_global_NW_protein_human_vs_mouse.txt` ve `..._dna_...txt` (kısa bir hizalama kesiti slayta konabilir).
-- Protein: özdeşlik **%96,2**, benzerlik %97,5, **1 boşluk bloğu (2 aa)**, skor 1622,5.
-- DNA: özdeşlik **%94,1**, **1 boşluk bloğu (6 nt)**.
+### Slayt 8 — Gerçek veri sonuçları (0:45)
 
 **Konuşma notu (Mustafa):**
-> Yakın türler olan insan ve fare için global hizalama kullandık. Proteinler yüzde 96 özdeş ve hizalamada sadece tek bir boşluk var: 2 amino asit uzunluğunda. Bu, Baran'ın dot plot'ta gördüğü kaymanın ta kendisi. DNA'da da aynı yerde 6 nükleotidlik tek bir boşluk çıkıyor. Yani grafiksel ve sayısal yöntem birbirini doğruluyor.
+> Üstte global sonuç var: insan ve fare proteinleri yüzde 96 özdeş ve tek bir boşluk var, 2 amino asit. Bu, Baran'ın dot plot'ta gösterdiği kaymayla aynı yer. İki yöntem birbirini doğruluyor. Altta lokal sonuç var: SOX2 ile SRY'yi karşılaştırdık. Smith–Waterman 31 ile 200 arasını buldu ve HMG-box'ın tamamı bu bölgenin içinde. Lokal özdeşlik yüzde 45,6; global hizalarsak yüzde 25,6'ya düşüyor, çünkü global yöntem ilgisiz uçları da hizalamak zorunda.
 
-### Slayt 11 — Lokal hizalama ve HMG-box tespiti
-- İnsan vs Zebra balığı (SW): özdeşlik %86,8. Diziler tüm boyunca benzer olduğu için lokal hizalama da neredeyse tamamını kapsıyor (1–317).
-- **İnsan SOX2 vs İnsan SRY (SW):** bulunan bölge SOX2'nin **31–200** aralığı; HMG-box (41–109) ile **%100 örtüşme**.
-- Aynı çift global hizalanınca özdeşlik **%25,6**, lokal hizalamada **%45,6**.
-- Dosya: `B2_local_SW_protein_SOX2_vs_SRY_hmgbox.txt` (HMG-box bölgesindeki `||||` dizilimi slayta konabilir).
+### Slayt 9 — Kendi uygulamamız (0:35)
 
 **Konuşma notu (Mustafa):**
-> İnsan ve zebra balığı SOX2 proteinleri baştan sona benzer olduğu için lokal hizalama da neredeyse bütün diziyi aldı. Lokal hizalamanın asıl gücünü göstermek için kontrol olarak SRY'yi kullandık. SRY de bu ailenin bir üyesi ama SOX2 ile sadece HMG-box'ı paylaşıyor. Smith–Waterman, SOX2'de 31 ile 200 arasını buldu ve bu bölge HMG-box'ı tamamen içine alıyor. Aynı iki proteini global hizalarsak özdeşlik yüzde 26'ya düşüyor, çünkü global yöntem birbiriyle ilgisi olmayan uçları da zorla hizalıyor ve korunmuş domaini sulandırıyor. Lokal hizalama ise domaini doğrudan izole ediyor.
+> Hazır kütüphaneyle yetinmedik, iki algoritmayı da NumPy ile sıfırdan yazdık. Soldaki tablo küçük bir örnek; turuncu hücreler geri izleme yolunu gösteriyor. Afin boşluk cezası için Gotoh yöntemini kullandık: tek tablo yerine üç tablo tutuluyor. Sonra Biopython ile karşılaştırdık: 14 ayarın 14'ünde optimal skor aynı çıktı. Biopython'ı doğrulama ve toplu karşılaştırmalar için, BLOSUM ve PAM tablolarını da hazır olarak kullandık.
 
-### Slayt 12 — BLOSUM62 vs PAM250
-- Figür: `B3_matrix_comparison_BLOSUM62_vs_PAM250.png`.
-- Özdeşlik neredeyse aynı (İnsan–Zebra: 86,8 / 86,8); benzerlik PAM250'de daha yüksek (91,5 → **95,3**; SOX2–SRY lokal: 63,7 → **70,3**).
-- Ham skorlar farklı ölçekte (W–W: BLOSUM62'de 11, PAM250'de 17) → doğrudan karşılaştırılmaz.
+### Slayt 10 — Skorlama ayarları (0:35)
 
 **Konuşma notu (Mustafa):**
-> Protein hizalamada her amino asit çiftine bir puan veren bir skorlama matrisi kullanılır. BLOSUM62 gerçek, korunmuş protein bloklarından türetilmiş ve yakın-orta akrabalık için standart. PAM250 ise yakın akraba dizilerden hesaplanıp uzun evrimsel süreye uzatılmış; uzak akrabalık varsayıyor ve benzer amino asit değişimlerine daha hoşgörülü. Sonuçta özdeşlik yüzdeleri neredeyse aynı kaldı, ama PAM250 benzerlik yüzdesini artırdı, özellikle uzak çift olan SOX2–SRY'de. Bir uyarı: iki matrisin puan ölçekleri farklı olduğu için ham skorları birbiriyle karşılaştırmak yanıltıcı olur; yüzdelere bakmak gerekiyor.
+> Ayarlar sonucu değiştiriyor. Doğrusal cezada her boşluk harfi aynı bedeli öder ve ceza küçükse algoritma her yere küçük boşluklar serpiştirir. Afin cezada boşluk açmak pahalı, uzatmak ucuzdur. İnsan–zebra balığında boşluk sayısı 10'dan 2'ye indi. Bu biyolojik olarak daha gerçekçi, çünkü tek bir mutasyon birkaç harfi birden ekleyebilir. Matrislerde ise özdeşlik neredeyse aynı kaldı; PAM250 benzer amino asitlere daha hoşgörülü olduğu için benzerliği yükseltti.
 
-### Slayt 13 — Linear vs Affine boşluk cezası
-- Figür: `B4_gap_model_comparison_linear_vs_affine.png`.
-- İnsan vs Zebra balığı: Linear −1 → **10 boşluk bloğu**, ort. uzunluk 1,2. Affine −10/−0.5 → **2 boşluk bloğu**, ort. uzunluk 2,0.
-- İnsan vs Fare: Linear −1 tek gerçek indel'i 5 parçaya bölüyor; diğer bütün ayarlar 1 blok veriyor.
-- Formül: linear = g × L, affine = open + extend × (L − 1).
+### Slayt 11 — Evrimsel homoloji (0:35)
 
 **Konuşma notu (Mustafa):**
-> Boşluk cezası, hizalamaya boşluk eklemenin bedelidir. Linear modelde her boşluk karakterinin bedeli aynıdır. Affine modelde ise boşluğu açmak pahalı, uzatmak ucuzdur. Ceza çok küçük olunca, örneğin linear eksi 1'de, algoritma her yere küçük boşluklar serpiştiriyor: insan–zebra balığında 10 ayrı boşluk bloğu çıktı. Affine modelde bu sayı 2'ye iniyor ve boşluklar daha uzun oluyor. Biyolojik olarak affine daha gerçekçi, çünkü tek bir mutasyon olayı genellikle birkaç harfi birden ekler ya da siler. İnsan–farede de linear eksi 1 tek bir gerçek eklemeyi 5 parçaya bölüyor; affine ise doğru şekilde tek blok olarak gösteriyor.
+> Burada araya tavuk ve kurbağayı da ekledik. Türler ne kadar eskiden ayrıldıysa protein özdeşliği o kadar düşük: farede yüzde 96, zebra balığında yüzde 87. Ama sarı çizgi, yani HMG-box, hep yüzde 97'nin üstünde. DNA farklarının çoğu üçüncü kodon pozisyonunda ve genellikle amino asidi değiştirmiyor. Yani seleksiyon proteini koruyor. Şimdi canlı gösterelim.
 
-### Slayt 14 — Evrimsel mesafe merdiveni (B5 + B7)
-- Figür: `B7_identity_vs_divergence_time.png` (üç türün ısı haritası `B5_identity_heatmaps.png` raporda duruyor).
-- İnsan SOX2 ile özdeşlik (protein / DNA), ayrışma süresi TimeTree medyanı:
-  Fare ~87 My **%96,2 / %94,1** · Tavuk ~319 My **%93,4 / %85,3** · Kurbağa ~352 My **%88,4 / %80,2** · Zebra b. ~429 My **%86,8 / %81,4**.
-- HMG-box özdeşliği: %100 / %98,6 / %98,6 / %97,1. Domain dışı: %96,0 / %91,9 / %85,9 / %84,3.
-- Kurbağa DNA'sı zebra balığından biraz düşük: uzak türlerde DNA özdeşliği doygunluğa yaklaşır, protein daha güvenilir ölçü.
-- Tavuk ve kurbağa sadece bu analizde (B7) kullanılıyor; diğer bütün analizler üç türle.
-- DNA farklarının kodon pozisyonu: 3. pozisyon İnsan–Fare'de **%88**, İnsan–Zebra'da **%72** (`B5_codon_position_mismatches.csv`).
+### Slayt 12 — Canlı demo, Bölüm B (1:25)
 
-**Konuşma notu (Mustafa):**
-> İnsan SOX2'yi dört omurgalıyla global olarak hizaladık. Ana analizdeki fare ve zebra balığının arasını doldurmak için tavuk ve kurbağa ekledik. Yatay eksende insanla ortak atadan ayrışma süresi var. Fare yaklaşık 87 milyon yıl önce ayrıldı ve protein yüzde 96 özdeş; tavukta yüzde 93, kurbağada 88, 430 milyon yıl önce ayrılan zebra balığında 87. Yani türler ne kadar eskiden ayrıldıysa benzerlik o kadar düşük. Sarı çizgi HMG-box: dört türde de yüzde 97 ile 100 arasında, neredeyse düz. Düşüş domain dışından geliyor. Bir de şunu fark ettik: DNA özdeşliği protein özdeşliğinden hep daha düşük. DNA'daki farkların yüzde 72 ila 88'i kodonun üçüncü pozisyonunda. Bu değişimler genetik kodun dejenere olması sayesinde çoğunlukla amino asidi değiştirmiyor. Yani doğal seleksiyon protein dizisini koruyor; buna arındırıcı seleksiyon deniyor.
-
-### Slayt 15 — Korunmuşluk profili: HMG-box
-- Figür: `B5_conservation_profile_hmgbox.png`.
-- HMG-box içi / dışı özdeşlik: Fare **%100 / %96**, Zebra b. **%97,1 / %84,3**, SRY **%66,7 / %31,7**.
+| Adım | Ne yapılacak | Beklenen sonuç |
+|---|---|---|
+| 1 | **NW / SW tablosu** sekmesi. `GATTACA` ve `GCATGCU` hazır gelir, NW seçili. | Skor 0, turuncu yol köşeden köşeye |
+| 2 | **SW (lokal)** seç. | Skor 2, yalnızca `AT`–`AT` |
+| 3 | **Gerçek veri hizalama** sekmesi. SOX2–SRY ve SW seçili gelir. **Hizala**. | 348 = 348, %45,61 |
+| 4 | **NW (global)** seç, tekrar **Hizala**. | 268 = 268, %25,6 |
 
 **Konuşma notu (Mustafa):**
-> Son grafik insan SOX2 boyunca 15 amino asitlik pencerelerle özdeşliği gösteriyor. Sarı bölge HMG-box. Fare ile domain yüzde 100, zebra balığıyla yüzde 97 özdeş; zebra balığında domain dışında özdeşlik yüzde 84'e düşüyor. SRY'de fark daha da net: domain içinde yüzde 67, dışında yüzde 32. Yani DNA'ya bağlanan fonksiyonel bölge evrim boyunca korunurken, değişim domain dışındaki esnek bölgelerde birikiyor.
+> Küçük bir örnekle başlıyorum. Turuncu hücreler geri izleme yolu; global hizalamada sağ alt köşeden başa kadar gidiyor. Lokal seçince yol kısalıyor, sadece ortak AT parçası kalıyor. Şimdi gerçek veriye geçiyorum: SOX2 ve SRY, Smith–Waterman, BLOSUM62. Bizim skorumuz 348, Biopython da 348. Özdeşlik yüzde 45,6. Aynı çifti global hizalıyorum: yüzde 25,6. Çünkü ilgisiz uçlar da hizalamaya giriyor. Domain ararken lokal yöntemi bu yüzden seçtik.
 
-### Slayt 16 — Kendi NW/SW uygulamamız (Mustafa)
-- Dosyalar: `src/dp_align.py`, `B6_nw_dp_table_example.png`, `B6_scratch_vs_biopython_validation.csv`
-- Konuşma: "Hazır kütüphaneyi sadece çalıştırmamak için Needleman–Wunsch ve Smith–Waterman'ı NumPy ile sıfırdan yazdık. Afin boşluk için Gotoh algoritması: üç tablo var; M eşleşmeyle, X ve Y iki dizideki boşlukla biten en iyi skoru tutuyor. Smith–Waterman'da M'ye sıfır seçeneği ekleniyor, geri izleme en büyük hücreden başlıyor. Projedeki 14 ayarın hepsinde optimal skor Biopython ile birebir aynı çıktı. Sadece doğrusal −1'de skor aynı ama hizalama farklı: aynı skorlu birden fazla optimal hizalama var."
-
-### Slayt 17 — Canlı demo (önce Baran, sonra Mustafa)
-- Baran: `python demo.py distance CACGTTA CACTTA` → `python demo.py dotplot --type dna -w 1 -t 1` → `-w 7 -t 7` → `python demo.py dotplot --type protein -w 5 -t 3`
-- Mustafa: `python demo.py nw GATTACA GCATGCU` → `python demo.py sw GATTACA GCATGCU` → `python demo.py align --pair sox2-sry --mode local` → `--mode global`
-- Hazırlık: `.venv` aktif, `$env:PYTHONIOENCODING="utf-8"`, terminal yazı boyutu büyük. Dot plot penceresini kapatınca sıradaki komut. Seyirci isterse kendi iki kısa dizisi `nw`/`sw` ile çalıştırılabilir.
-- Süre: ~3 dk (toplam sunum 10 dakikanın üstünde kalmalı).
-
-### Slayt 18 — Sonuç (Mustafa başlar, Baran kapatır)
-- Dot plot ve dinamik programlama aynı sonucu verdi: aynı indel, aynı korunmuş bölge.
-- İndel'i tanıyan ölçüler (Levenshtein, affine gap) homolog diziler için şart.
-- Yakın türler → global hizalama; domain arama ve uzak diziler → lokal hizalama.
-- SOX2'nin HMG-box domaini insan, fare ve zebra balığında neredeyse değişmeden korunmuş.
-- Referanslar slaytı ayrı eklenebilir (README'deki 5 kaynak).
+### Slayt 13 — Sonuç (0:20)
 
 **Konuşma notu (Mustafa):**
-> Özetlersek: grafiksel yöntem ile dinamik programlama aynı sonucu verdi. İkisi de fareye özgü aynı eklemeyi ve aynı korunmuş bölgeyi gösterdi. Yakın türler için global, domain arama için lokal hizalama doğru seçim. Boşluk cezası ve matris seçimi de sonucu doğrudan etkiliyor.
+> Özetle: dot plot ve dinamik programlama aynı indel'i ve aynı korunmuş bölgeyi gösterdi. Yakın türler için global, domain aramak için lokal hizalama uygun. SOX2'nin HMG-box'ı evrimde neredeyse değişmemiş. Dinlediğiniz için teşekkürler, sorularınızı alabiliriz.
 
-**Konuşma notu (Baran):**
-> Projenin tamamı Python ile, tek komutla tekrar üretilebilir şekilde hazırlandı; kod, veri ve bütün çıktılar paylaştığımız klasörde. Dinlediğiniz için teşekkürler, sorularınızı alabiliriz.
+### Slayt 14 — Kaynaklar
+
+Anlatılmaz. Soru-cevap sırasında 13. ya da 14. slayt açık kalabilir.
 
 ---
 
@@ -179,9 +126,13 @@ Bütün figürler `outputs/` klasöründe. Slaytta hangi dosyanın kullanılaca�
 - *W'yi çok büyütürsek ne olur?* Gürültü kaybolur ama kısa benzer bölgeler de silinir; hassasiyet düşer.
 - *Levenshtein'in karmaşıklığı nedir?* Zaman O(n·m). Bellek iki satır tutularak O(m)'e indirilebilir; kodumuz bunu yapıyor.
 - *Neden mRNA değil CDS?* UTR bölgeleri proteine çevrilmez ve türler arasında çok değişkendir; protein ile birebir karşılaştırma için CDS kullandık.
+- *GC-içeriği neyi gösteriyor?* İnsan %65,8, fare %66,0, zebra balığı %60,0. G–C çiftinde 3, A–T çiftinde 2 hidrojen bağı var; GC'si yüksek DNA daha kararlıdır.
+- *Bu kısa dizilerin anlamı ne?* Yöntemi elle takip edebilmek için seçilmiş örnekler. Asıl sonuçlar `data/` klasöründeki gerçek dizilerden geliyor.
 
 **Mustafa'ya:**
 - *Global ile lokal arasındaki fark tabloda nerede?* Lokalde negatif değerler 0'a çekilir ve geri izleme en büyük hücreden başlar; globalde ilk satır ve sütun boşluk cezalarıyla dolar ve geri izleme sağ alt köşeden başlar.
 - *Neden open −10, extend −0.5?* EMBOSS needle/water'ın standart değerleri. Açmayı pahalı, uzatmayı ucuz yapıyor.
 - *Hangi matris daha iyi?* Yakın türlerde BLOSUM62 standarttır. PAM250 uzak akrabalık için tasarlandı; benzerlik puanını artırır ama yakın dizilerde fazla hoşgörülü olabilir.
 - *SRY lokal hizalaması neden 200'e kadar uzuyor?* Uzatma cezası küçük (−0.5) olduğu için hizalama domainin ötesine biraz taşıyor. Yine de özdeşliğin büyük kısmı HMG-box'ta; korunmuşluk profilinde bu açıkça görülüyor.
+- *Neden yalnızca doğrusal −1'de hizalamanız Biopython'dan farklı?* Skor aynı (1503); aynı skorlu birden fazla optimal hizalama var ve iki program eşitlikleri farklı sırayla çözüyor.
+- *Kurbağanın DNA özdeşliği neden zebra balığından düşük?* Fark küçük (%80,2 ve %81,4). Uzak türlerde aynı pozisyon birden çok kez değişebilir (doygunluk), bu yüzden DNA özdeşliği uzak mesafeleri iyi ayırmaz. Protein beklenen sırayı veriyor (%88,4 ve %86,8).

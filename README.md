@@ -86,7 +86,7 @@ python demo.py align --pair sox2-sry --mode local      # kendi SW'miz vs Biopyth
 
 `--save` verilirse grafikler `outputs/demo/` klasörüne kaydedilir.
 
-Konsolda Türkçe karakterler bozuk görünürse önce `$env:PYTHONIOENCODING="utf-8"` çalıştırın. Çalışma süresi birkaç saniyedir.
+Konsolda Türkçe karakterler bozuk görünürse önce `$env:PYTHONIOENCODING="utf-8"` çalıştırın. `main.py` bilgisayara göre birkaç saniye ile yarım dakika arasında sürer.
 
 ## Kullanılan diziler
 

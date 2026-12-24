@@ -90,8 +90,7 @@ PROT, DNA, SRY = DATASET["protein"], DATASET["dna"], DATASET["sry"]
 
 st.title("SOX2 Dizi Karşılaştırma")
 st.caption("Dot plot ve dinamik programlama (Needleman–Wunsch, Smith–Waterman) ile "
-           "İnsan, Fare ve Zebra balığı SOX2 karşılaştırması · Bölüm A: Baran Asar · "
-           "Bölüm B: Mustafa Temur Turan")
+           "İnsan, Fare ve Zebra balığı SOX2 karşılaştırması")
 
 tabs = st.tabs(["Veri seti", "Mesafeler", "Dot plot", "NW / SW tablosu",
                 "Gerçek veri hizalama", "Proje çıktıları"])
@@ -166,7 +165,12 @@ with tabs[2]:
     other = c2.radio("İnsan ile karşılaştır", ["mouse", "zebrafish"],
                      format_func=lambda s: SPECIES_TR[s])
     W = c3.slider("Pencere W", 1, 15, 5 if kind == "protein" else 7)
-    T = c4.slider("Eşik T", 1, W, min(W, 3 if kind == "protein" else W))
+    # Varsayılan T, main.py'deki ayarlarla aynı: protein (1,1) (3,2) (5,3) (7,4), DNA T = W.
+    if W == 1:                 # kaydırıcı min = max kabul etmez; W=1'de T zaten yalnızca 1 olabilir
+        T = 1
+        c4.slider("Eşik T", 1, 2, 1, disabled=True, key="t_fixed")
+    else:
+        T = c4.slider("Eşik T", 1, W, W // 2 + 1 if kind == "protein" else W)
     seqs = PROT if kind == "protein" else DNA
     y, x = seqs["human"], seqs[other]
 
@@ -272,7 +276,8 @@ with tabs[5]:
     st.subheader("main.py çıktıları")
     st.caption("Bu grafikler `python main.py` ile outputs/ klasörüne kaydedilir. "
                "Burada yalnızca gösterilir.")
-    for folder, title in (("A_baran", "Bölüm A — Baran"), ("B_mustafa", "Bölüm B — Mustafa")):
+    for folder, title in (("A_baran", "İstatistikler, mesafeler ve dot plot"),
+                          ("B_mustafa", "Hizalama, skorlama ve homoloji")):
         pngs = sorted((OUTPUTS / folder).glob("*.png"))
         st.markdown(f"**{title}**")
         if not pngs:
@@ -283,4 +288,5 @@ with tabs[5]:
         summary = OUTPUTS / folder / f"{folder[0]}_summary.txt"
         if summary.exists():
             with st.expander("Özet metni"):
-                st.text(summary.read_text(encoding="utf-8"))
+                # İlk iki satır (bölüm başlığı ve çizgi) arayüzde gösterilmez.
+                st.text("\n".join(summary.read_text(encoding="utf-8").splitlines()[2:]).strip())
